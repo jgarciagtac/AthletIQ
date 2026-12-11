@@ -2,6 +2,13 @@
 
 Coach de endurance con IA: adapta tu plan de entrenamiento hacia tu próxima competencia (maratón, ultra de 50/100 km, triatlón) con los datos de tu Garmin o Apple Watch.
 
+> **¿Retomas el trabajo?** Empieza por [`CONTINUAR_AQUI.md`](CONTINUAR_AQUI.md). Los agentes de IA siguen el protocolo de [`AGENTS.md`](AGENTS.md).
+
+## Documentación
+
+- [Visión de producto](docs/producto/vision.md) · [Alcance del MVP](docs/producto/mvp-alcance.md) · [Flujos de la app](docs/producto/flujos.md)
+- [Arquitectura](docs/arquitectura/vision-general.md) · [Decisiones (ADRs)](docs/adr/README.md) · [Bitácora de sesiones](docs/bitacora/README.md)
+
 ## Stack
 
 | Capa                           | Tecnología                                                                               |

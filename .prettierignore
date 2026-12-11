@@ -7,3 +7,4 @@ dist
 apps/mobile/ios
 apps/mobile/android
 packages/db/drizzle
+apps/web/next-env.d.ts
