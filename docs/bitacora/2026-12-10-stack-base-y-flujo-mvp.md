@@ -2,7 +2,7 @@
 
 - **Agente / modelo:** Claude Code (Opus 5.5)
 - **Ramas:** `feat/base-monorepo`, `docs/producto-adrs-continuidad`
-- **PRs:** [#1 Base del monorepo](https://github.com/jgarciagtac/AthletIQ/pull/1) (abierto), PR de documentación (abierto, apilado sobre #1)
+- **PRs:** [#1 Base del monorepo](https://github.com/jgarciagtac/AthletIQ/pull/1) (abierto), [#2 Documentación](https://github.com/jgarciagtac/AthletIQ/pull/2) (abierto, apilado sobre #1)
 
 ## Objetivo de la sesión
 

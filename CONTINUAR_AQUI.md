@@ -11,7 +11,7 @@ Stack decidido, base del monorepo creada y verificada (sin funcionalidades todav
 
 ## ▶ Siguiente paso exacto
 
-1. El dueño revisa y fusiona los PRs abiertos (primero #1, luego el de documentación).
+1. El dueño revisa y fusiona los PRs abiertos (primero #1, luego #2).
 2. Confirmar con el dueño el **orden de los hitos** propuesto en [mvp-alcance.md](docs/producto/mvp-alcance.md#hitos-de-construcción-sugeridos).
 3. Empezar el **Hito 1: Acceso** (landing + lista de espera + invitaciones + login con Apple, Google y código + administración + eliminar y exportar cuenta) en una rama `feat/acceso`. Requiere el proyecto de Supabase (ver "Pendientes del dueño").
 
@@ -20,7 +20,7 @@ Stack decidido, base del monorepo creada y verificada (sin funcionalidades todav
 | PR                                                   | Rama                             | Contenido                                       |
 | ---------------------------------------------------- | -------------------------------- | ----------------------------------------------- |
 | [#1](https://github.com/jgarciagtac/AthletIQ/pull/1) | `feat/base-monorepo`             | Base del monorepo                               |
-| PR de documentación                                  | `docs/producto-adrs-continuidad` | Producto, ADRs y continuidad (apilado sobre #1) |
+| [#2](https://github.com/jgarciagtac/AthletIQ/pull/2) | `docs/producto-adrs-continuidad` | Producto, ADRs y continuidad (apilado sobre #1) |
 
 ## Pendientes del dueño (acciones humanas)
 
