@@ -8,8 +8,10 @@ export default {
       colors: tokens.colors,
       fontFamily: {
         ...tokens.fontFamily,
-        // next/font expone Inter como variable CSS con un nombre de familia generado.
-        sans: ['var(--font-inter)', ...tokens.fontFamily.sans],
+        // next/font expone cada familia como variable CSS con un nombre generado.
+        sans: ['var(--font-barlow)', ...tokens.fontFamily.sans],
+        numeric: ['var(--font-barlow-numeric)', ...tokens.fontFamily.numeric],
+        brand: ['var(--font-barlow-brand)', ...tokens.fontFamily.brand],
       },
       borderRadius: tokens.borderRadius,
     },
