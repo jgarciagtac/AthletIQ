@@ -41,3 +41,4 @@ Qué se pidió.
 | Fecha      | Tema                                                                             |
 | ---------- | -------------------------------------------------------------------------------- |
 | 2026-12-10 | [Stack, base del monorepo y flujo del MVP](2026-12-10-stack-base-y-flujo-mvp.md) |
+| 2026-12-11 | [Decisiones complementarias e identidad visual](2026-12-11-identidad-visual.md)  |
