@@ -1,0 +1,22 @@
+{
+  "name": "@athletiq/jobs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:trigger": "trigger dev",
+    "deploy": "trigger deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@athletiq/db": "workspace:*",
+    "@athletiq/shared": "workspace:*",
+    "@trigger.dev/sdk": "^4.9.6"
+  },
+  "devDependencies": {
+    "@athletiq/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "trigger.dev": "^4.9.6",
+    "typescript": "catalog:"
+  }
+}

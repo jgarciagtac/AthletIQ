@@ -1,0 +1,31 @@
+{
+  "name": "@athletiq/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/app.ts"
+    }
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=../../.env --import tsx src/index.ts",
+    "build": "tsdown",
+    "start": "node --env-file-if-exists=../../.env dist/index.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@athletiq/db": "workspace:*",
+    "@athletiq/shared": "workspace:*",
+    "@hono/node-server": "^2.1.11",
+    "hono": "^5.0.0",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@athletiq/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "tsdown": "^0.23.0",
+    "tsx": "^4.23.15",
+    "typescript": "catalog:"
+  }
+}
