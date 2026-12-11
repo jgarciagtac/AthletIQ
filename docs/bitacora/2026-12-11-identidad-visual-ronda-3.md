@@ -1,4 +1,4 @@
-# 2026-12-11 (2): Identidad visual, ronda 3
+# 2026-12-11 (2): Identidad visual, rondas 3 y 4
 
 - **Agente / modelo:** Claude Code (Opus 5.5) con la skill de diseño Impeccable
 - **Rama:** `docs/producto-adrs-continuidad`
@@ -31,9 +31,21 @@ Entender por qué no convenció la ronda 2 e iterar el diseño.
 - Regla de diseño: **una sola unidad (horas) en las vistas de temporada y semana, y cada número con su unidad**. Se deriva del comentario del dueño; falta que la confirme al elegir.
 - El "mundo visual" de la temporada como terreno de cada deporte queda descartado por el comentario del dueño ("demasiado ilustrada").
 
+## Comentarios del dueño sobre la ronda 3 y ronda 4
+
+- **Logotipos de la ronda 3:** ninguno. "Se ve demasiado tecnológico y nada enfocado en deporte." No le gusta la letra del nombre ni que "IQ" vaya en otro color.
+- **Temporada:** eligió **horas por semana**, y quiere poder verla también en **km**.
+- **Semana pulida:** no. "Se veía mucho mejor como la mostrabas antes"; no le gustó la barra segmentada del tiempo.
+- **Ronda 4:** [`ronda-4.html`](../diseno/propuestas-identidad/ronda-4.html), nueva revisión del mismo artifact.
+  - Cinco letras deportivas para el nombre, que se pueden probar sobre los logotipos: Barlow Condensed, Kanit, Archivo, Sofia Sans Extra Condensed y Teko. El nombre va de un solo color, con opción en mayúsculas.
+  - Tres símbolos con lenguaje de deporte: **Atleta** (pictograma de corredor cuya zancada forma la A; recomendado), **Medalla** (medalla de finisher) y **Escudo** (escudo de club).
+  - Temporada: la vista de barras con selector **Horas / Km**. En km se ve un deporte a la vez (natación, bici o carrera), porque sumar km de distintos deportes no tiene sentido (decisión técnica del agente).
+  - Semana: regresa exactamente a la versión de la ronda 2, incluido el indicador de TSS.
+
 ## Quedó pendiente
 
-- Que el dueño elija logotipo y versión de temporada de la ronda 3, y diga si la semana pulida queda aprobada.
+- Que el dueño elija la letra y el símbolo de la ronda 4 y confirme la temporada con horas y km.
+- Preguntar si el indicador de TSS se queda en la semana (el dueño pidió números fáciles de entender).
 
 ## Siguiente paso recomendado
 

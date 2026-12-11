@@ -42,4 +42,4 @@ Qué se pidió.
 | ---------- | -------------------------------------------------------------------------------- |
 | 2026-12-10 | [Stack, base del monorepo y flujo del MVP](2026-12-10-stack-base-y-flujo-mvp.md) |
 | 2026-12-11 | [Decisiones complementarias e identidad visual](2026-12-11-identidad-visual.md)  |
-| 2026-12-11 | [Identidad visual, ronda 3](2026-12-11-identidad-visual-ronda-3.md)              |
+| 2026-12-11 | [Identidad visual, rondas 3 y 4](2026-12-11-identidad-visual-ronda-3.md)         |
