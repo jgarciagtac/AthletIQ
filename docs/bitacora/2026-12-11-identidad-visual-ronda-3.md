@@ -64,3 +64,33 @@ Entender por qué no convenció la ronda 2, iterar el diseño hasta aprobarlo y 
 ## Siguiente paso recomendado
 
 Que el dueño fusione los PRs #1, #2 y el de `feat/sistema-de-diseno`. Después, arrancar el **Hito 1: Acceso** con la identidad nueva.
+
+## Continuación: AGENTS.md y componentes atómicos con shadcn/ui
+
+- **AGENTS.md reestructurado** (PR #4, rama `docs/agents-estructura`): incluye el mapa completo de carpetas, una tabla de dónde va cada cosa, las reglas de importación entre apps y paquetes, los comandos y el protocolo. Tiene menos de 200 líneas.
+- **shadcn/ui en la web** (rama `feat/componentes-web`, [ADR-0024](../adr/0024-shadcn-ui-componentes-web.md)). Lo pidió el dueño; la variante Radix la eligió el agente.
+  - Se inicializó con `shadcn@4.24.1 init -c apps/web -t next -b radix -p nova` y se instalaron 23 componentes atómicos.
+  - El primer commit guarda los componentes tal como los instaló shadcn; el segundo los ajusta a `DESIGN.md`:
+    - Botones, campos y selector de 52px.
+    - Foco con borde Carril y halo Boya.
+    - Variantes de estado en Badge.
+    - Pestañas con la activa en Carril.
+    - Interruptores, casillas y deslizador más grandes.
+  - Los roles de color de shadcn se generan desde `semantic` en `packages/design-tokens`, mediante un plugin en `apps/web/tailwind.config.ts`.
+  - El tema oscuro sigue el sistema; se quitó `@custom-variant dark`.
+  - Catálogo interno en `/dev/componentes`, que en producción responde 404. Se revisó en los temas claro y oscuro: los colores, radios, alturas y fuentes calculados coinciden con los tokens.
+
+### Problemas encontrados
+
+| Problema                                                     | Solución                                                                                                           |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `shadcn init` metió la fuente Geist y la paleta gris         | Se quitó Geist del layout y se reescribió `globals.css` sin valores; los colores salen de los tokens.              |
+| Los componentes importan `cn` de un paquete npm llamado `cn` | Se verificó que es el paquete oficial de shadcn (`shadcn-ui/cn`). Los componentes ahora importan de `@/lib/utils`. |
+| `rounded-lg` y `rounded-control` no se combinan bien en `cn` | Los componentes usan los radios de shadcn: `--radius` = 14px, `rounded-xl` ≈ 16px.                                 |
+| El puerto 3000 lo usa otro proyecto del dueño (FuelRadar)    | `next dev` se levantó en el 3002 automáticamente; no se tocó el otro proceso.                                      |
+| Advertencia de React: "value y defaultValue" en InputOTP     | Era del catálogo de ejemplo (`defaultValue` en InputOTP); se quitó.                                                |
+
+### Pendiente
+
+- Decidir el equivalente de shadcn para la app móvil (React Native Reusables u otro).
+- La advertencia `MODULE_TYPELESS_PACKAGE_JSON` de `tailwind.config.ts` al construir la web ya existía; no afecta.

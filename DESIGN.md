@@ -203,6 +203,19 @@ Plano por defecto: la profundidad viene del contraste entre el Azulejo del fondo
 
 ## Components
 
+**Implementación en la web:** shadcn/ui con Radix ([ADR-0024](docs/adr/0024-shadcn-ui-componentes-web.md)), en `apps/web/src/components/ui/`. Los roles de shadcn salen de `semantic` en `packages/design-tokens`:
+
+- `primary` es Carril y `secondary`/`accent` son Agua.
+- `muted` es la Junta y `ring` es la Boya.
+- `destructive` es el rojo de "No hecha".
+
+Las variantes propias son:
+
+- Badge: `success`, `warning`, `destructive`, `outline` (descanso) y `today`.
+- Button: `default`, `secondary`, `outline` (fantasma), `ghost`, `destructive` y `link`.
+
+Puedes ver todos los componentes en `/dev/componentes`, solo en desarrollo.
+
 ### Logotipo
 
 Símbolo **Atleta**: un corredor en zancada, dibujado como un pictograma de trazo grueso y puntas redondas, cuyas piernas forman la A; la cabeza va en Boya. Junto al nombre **AthletIQ** en Barlow Condensed ExtraBold Italic, todo en Carril (o en `#e8f1f2` sobre Noche). Ícono de la app: el símbolo en blanco sobre un cuadrado Carril. Archivo de referencia: `#m-atleta` en `ronda-4.html`.
