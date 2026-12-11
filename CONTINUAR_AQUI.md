@@ -3,33 +3,45 @@
 > **Para cualquier agente de IA:** este es el punto de partida. Léelo completo antes de hacer cualquier cosa y **reescríbelo al cerrar tu sesión** (protocolo en [AGENTS.md](AGENTS.md)).
 
 - **Última actualización:** 2026-12-11, Claude Code (Opus 5.5)
-- **Última sesión:** [2026-12-11 (2): Identidad visual, rondas 3 y 4](docs/bitacora/2026-12-11-identidad-visual-ronda-3.md)
+- **Última sesión:** [2026-12-11 (2): Identidad visual, rondas 3 y 4 (aprobada)](docs/bitacora/2026-12-11-identidad-visual-ronda-3.md)
 
 ## Estado en una frase
 
-El stack, el flujo del MVP, el orden de los hitos y la base del sistema de diseño (paleta, tipografía y estilo de componentes) están decididos. **La identidad visual sigue en iteración:** la ronda 4 (logotipos Atleta, Medalla y Escudo con cinco letras deportivas; temporada en barras con horas o km; semana como en la ronda 2) espera la elección del dueño. Todavía no hay código de producto.
+El stack, el flujo del MVP, el orden de los hitos y **la identidad visual** están decididos ([ADR-0023](docs/adr/0023-identidad-visual.md)). Los tokens de diseño y `DESIGN.md` están en el PR #3. Todavía no hay código de producto.
 
 ## ▶ Siguiente paso exacto
 
-1. **Recoger la elección del dueño sobre la ronda 4** ([`ronda-4.html`](docs/diseno/propuestas-identidad/ronda-4.html), artifact de Deska "AthletIQ · Identidad visual"; para cambios, agregar una **nueva revisión a ese mismo artifact**).
-   - Letra del nombre: Barlow Condensed, Kanit, Archivo, Sofia Sans o Teko. Nombre de un solo color.
-   - Símbolo: Atleta (recomendado), Medalla o Escudo.
-   - Temporada: ya elegida la vista de **barras por semana**, con selector horas/km (en km, un deporte a la vez). Confirmar que así queda.
-   - Semana: regresa a la versión de la ronda 2 (al dueño no le gustó la versión pulida). Preguntar si el TSS se queda.
-   - Base ya aprobada (no volver a decidir): la paleta de Carril (`#F3F7F7`, `#0D2B45`, `#CFE7EA`, `#1C6E7D`, `#F2C230` y `#06182A` para el modo oscuro), Barlow con Barlow Semi Condensed para cifras, botones y campos redondeados, íconos de Carril, la sesión en bloques al estilo TrainingPeaks, la vista semanal y la pantalla "Hoy".
-   - Lo que pidió el dueño: lectura fácil, poco "diseño gráfico", nada de ilustraciones, cada número con su unidad, animaciones sutiles y un estilo propio. Los logotipos deben verse **deportivos, no tecnológicos** (rechazó las rondas 1 a 3 por eso o por genéricos), y sin "IQ" en otro color.
-2. Con el diseño aprobado: actualizar `packages/design-tokens`, escribir `DESIGN.md` (documentador de la skill Impeccable) y empezar los componentes.
-3. El dueño revisa y fusiona los PRs #1 y #2.
-4. Empezar el **Hito 1: Acceso** en una rama `feat/acceso`: landing + lista de espera + invitaciones + login con Apple, Google y código + administración + eliminar y exportar cuenta.
+1. **El dueño revisa y fusiona los PRs #1, #2 y #3, en ese orden** (están apilados).
+2. Empezar el **Hito 1: Acceso** en una rama `feat/acceso` (desde `master` ya fusionado, o apilada sobre #3): landing + lista de espera + invitaciones + login con Apple, Google y código + administración + eliminar y exportar cuenta.
+   - **Diseño:** sigue [`DESIGN.md`](DESIGN.md) y la skill Impeccable. La landing es una superficie "Persuade": hay que proponerle al dueño la estructura antes de construirla.
    - Desarrollar con **Supabase local** (`npx supabase start`; Docker y la CLI funcionan en el equipo).
    - Ya decidido: correos con **Resend**, invitaciones con enlace y código de un solo uso, administrador definido por `ADMIN_EMAILS`.
+3. Antes o durante el Hito 1 (pendientes del sistema de diseño):
+   - Cargar Barlow en la app móvil (`pnpm exec expo install expo-font @expo-google-fonts/barlow`, más Semi Condensed y Condensed).
+   - Producir los archivos del logotipo: SVG y PNG del símbolo Atleta con el nombre, ícono de la app, favicon y versiones clara y oscura. La referencia es `#m-atleta` en [`ronda-4.html`](docs/diseno/propuestas-identidad/ronda-4.html).
+
+## Identidad visual aprobada (no volver a decidir)
+
+- **Logotipo:** símbolo **Atleta** (un corredor en zancada cuyas piernas forman la A, con la cabeza amarilla) más **AthletIQ** en Barlow Condensed ExtraBold Italic, de un solo color.
+- **Paleta:** `#F3F7F7`, `#0D2B45`, `#CFE7EA`, `#1C6E7D`, `#F2C230` y `#06182A` (modo oscuro).
+- **Tipografía:** Barlow para la interfaz y Barlow Semi Condensed para las cifras.
+- **Temporada:** barras por semana con selector horas/km.
+- **Semana:** la vista de la ronda 2, con sesiones, tiempo y TSS.
+- **"Hoy":** la de la ronda 2.
+- **Lo que pidió el dueño:**
+  - Que se vea deportivo, no tecnológico.
+  - Lectura fácil, sin ilustraciones.
+  - Cada número con su unidad.
+  - Animaciones sutiles.
+  - Sin "IQ" en otro color.
 
 ## Pull Requests abiertos
 
-| PR                                                   | Rama                             | Contenido                                                                         |
-| ---------------------------------------------------- | -------------------------------- | --------------------------------------------------------------------------------- |
-| [#1](https://github.com/jgarciagtac/AthletIQ/pull/1) | `feat/base-monorepo`             | Base del monorepo                                                                 |
-| [#2](https://github.com/jgarciagtac/AthletIQ/pull/2) | `docs/producto-adrs-continuidad` | Producto, ADRs, continuidad, PRODUCT.md y propuestas de diseño (apilado sobre #1) |
+| PR                                                   | Rama                             | Contenido                                                                                         |
+| ---------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------- |
+| [#1](https://github.com/jgarciagtac/AthletIQ/pull/1) | `feat/base-monorepo`             | Base del monorepo                                                                                 |
+| [#2](https://github.com/jgarciagtac/AthletIQ/pull/2) | `docs/producto-adrs-continuidad` | Producto, ADRs (hasta el 0023), continuidad, PRODUCT.md y propuestas de diseño (apilado sobre #1) |
+| [#3](https://github.com/jgarciagtac/AthletIQ/pull/3) | `feat/sistema-de-diseno`         | Tokens de diseño aprobados, Barlow en la web y DESIGN.md (apilado sobre #2)                       |
 
 ## Pendientes del dueño (acciones humanas)
 
@@ -43,8 +55,7 @@ El stack, el flujo del MVP, el orden de los hitos y la base del sistema de dise�
 
 ## Preguntas abiertas (decisiones pendientes del dueño)
 
-1. **Identidad visual:** letra y símbolo del logotipo (ronda 4) y si el TSS se queda en la semana. La paleta naranja/gris que hoy está en `packages/design-tokens` es provisional y será reemplazada por la de Carril.
-2. Modelo concreto de Claude para el coach (decidir al construirlo, con la documentación vigente).
+1. Modelo concreto de Claude para el coach (decidir al construirlo, con la documentación vigente).
 
 ## Pendientes técnicos
 
@@ -68,6 +79,6 @@ El stack, el flujo del MVP, el orden de los hitos y la base del sistema de dise�
 ## Mapa de documentación
 
 - Producto: [PRODUCT.md](PRODUCT.md) · [visión](docs/producto/vision.md) · [alcance del MVP](docs/producto/mvp-alcance.md) · [flujos](docs/producto/flujos.md)
-- Diseño: [propuestas de identidad](docs/diseno/propuestas-identidad/index.html) · [ronda 4](docs/diseno/propuestas-identidad/ronda-4.html)
+- Diseño: [DESIGN.md](DESIGN.md) · [ADR-0023](docs/adr/0023-identidad-visual.md) · [propuestas de identidad](docs/diseno/propuestas-identidad/index.html) · [ronda 4](docs/diseno/propuestas-identidad/ronda-4.html)
 - Arquitectura: [vista general](docs/arquitectura/vision-general.md) · [ADRs](docs/adr/README.md)
 - Historial: [bitácora](docs/bitacora/README.md)

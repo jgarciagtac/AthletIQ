@@ -51,9 +51,9 @@ Entender por qué no convenció la ronda 2, iterar el diseño hasta aprobarlo y 
 
 ## Problemas encontrados y cómo se resolvieron
 
-| Problema                                                       | Solución                                                                               |
-| -------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| El logotipo "Pista" parecía una lupa (ícono de buscar)         | Se cambió la colita diagonal por una recta horizontal.                                 |
+| Problema                                                        | Solución                                                                                       |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| El logotipo "Pista" parecía una lupa (ícono de buscar)          | Se cambió la colita diagonal por una recta horizontal.                                         |
 | El clic del navegador de Deska falló ("switch_workspace first") | Las pruebas de interacción se hicieron con `preview_evaluate`, haciendo clic desde JavaScript. |
 
 ## Quedó pendiente
