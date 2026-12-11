@@ -2,7 +2,7 @@
 
 > **Para cualquier agente de IA:** este es el punto de partida. Léelo completo antes de hacer cualquier cosa y **reescríbelo al cerrar tu sesión** (protocolo en [AGENTS.md](AGENTS.md)).
 
-- **Última actualización:** 2026-12-10, Claude Code (Opus 5.5)
+- **Última actualización:** 2026-12-10 (noche), Claude Code (Opus 5.5)
 - **Última sesión:** [2026-12-10: Stack, base del monorepo y flujo del MVP](docs/bitacora/2026-12-10-stack-base-y-flujo-mvp.md)
 
 ## Estado en una frase
@@ -13,7 +13,7 @@ Stack decidido, base del monorepo creada y verificada (sin funcionalidades todav
 
 1. El dueño revisa y fusiona los PRs abiertos (primero #1, luego #2).
 2. Confirmar con el dueño el **orden de los hitos** propuesto en [mvp-alcance.md](docs/producto/mvp-alcance.md#hitos-de-construcción-sugeridos) (única pregunta abierta de producto).
-3. **Sesión corta de diseño** (identidad visual: logo, paleta y tipografía) antes de la landing ([ADR-0022](docs/adr/0022-decisiones-complementarias-del-mvp.md)). Al terminar, actualizar `packages/design-tokens`.
+3. **Sesión de diseño (en curso):** ya existe [PRODUCT.md](PRODUCT.md) (verdad del producto para la skill de diseño Impeccable) y 3 direcciones de identidad en `apps/web/.impeccable/mocks/decision/` (A Carril, B Programa, C Estándar; también guardadas como artifact de Deska). **Falta que el dueño elija una.** Después: pulir la elegida, llevarla a `packages/design-tokens` y documentarla en `DESIGN.md`.
 4. Empezar el **Hito 1: Acceso** (landing + lista de espera + invitaciones + login con Apple, Google y código + administración + eliminar y exportar cuenta) en una rama `feat/acceso`.
    - Desarrollar con **Supabase local** (`npx supabase start`; Docker y la CLI ya funcionan en el equipo). El proyecto en la nube se conecta después.
    - Ya decidido para este hito: correos con **Resend**, invitaciones con enlace y código de un solo uso, administrador definido por la variable `ADMIN_EMAILS`.
