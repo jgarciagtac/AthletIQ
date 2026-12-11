@@ -1,7 +1,11 @@
 import { DEFAULT_LOCALE, getMessages } from '@athletiq/i18n';
 import type { Metadata } from 'next';
-import { Barlow, Barlow_Condensed, Barlow_Semi_Condensed } from 'next/font/google';
+import { Barlow, Barlow_Condensed, Barlow_Semi_Condensed, Geist } from 'next/font/google';
 import './globals.css';
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+
 
 // Barlow no es variable: hay que declarar cada peso (ADR-0023).
 const barlow = Barlow({
@@ -31,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang={DEFAULT_LOCALE}
-      className={`${barlow.variable} ${barlowNumeric.variable} ${barlowBrand.variable} h-full antialiased`}
+      className={cn("h-full", "antialiased", barlow.variable, barlowNumeric.variable, barlowBrand.variable, "font-sans", geist.variable)}
     >
       <body className="flex min-h-full flex-col font-sans">{children}</body>
     </html>
