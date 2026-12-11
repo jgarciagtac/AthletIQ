@@ -28,3 +28,4 @@ Cada decisión importante queda en un archivo `NNNN-titulo.md` con contexto, opc
 | [0020](0020-sincronizacion-relojes-e-historial.md)           | Sincronización de 7 días e importación de 6 meses                                                 | Aceptado |
 | [0021](0021-orden-de-fases-post-mvp.md)                      | Orden de las fases después del MVP                                                                | Aceptado |
 | [0022](0022-decisiones-complementarias-del-mvp.md)           | PAR-Q de riesgo, post-carrera, biblioteca de fuerza, alerta 100 USD, validación del motor, nombre | Aceptado |
+| [0023](0023-identidad-visual.md)                             | Identidad visual: logotipo Atleta, paleta de Carril, Barlow, temporada en horas o km              | Aceptado |

@@ -48,7 +48,8 @@ Un motor de periodización con topes de seguridad (carga TSS + CTL/ATL/TSB, fase
 - **Voz:** directa y técnica, que explica el porqué, cercana sin ser cursi; el atleta puede ajustar el tono del coach.
 - **Personalidad:** "élite y técnica" (laboratorio de rendimiento, basada en datos, sobria) + "premium minimalista" (limpia, calmada, con mucho espacio y detalles finos). Elegida por el dueño el 2026-12-10.
 - **Tema:** claro como identidad principal; oscuro disponible según la configuración del sistema.
-- **Marca:** símbolo + logotipo completos (no solo tipográfico).
+- **Marca:** símbolo + logotipo completos (no solo tipográfico): el símbolo **Atleta** y el nombre en Barlow Condensed ExtraBold Italic, de un solo color ([ADR-0023](docs/adr/0023-identidad-visual.md)).
+- **Carácter visual (pedido por el dueño):** deportivo, no tecnológico; lectura fácil, sin ilustraciones; cada número con su unidad; animaciones sutiles.
 
 ## Evidence on Hand
 
