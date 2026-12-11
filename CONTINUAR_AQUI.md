@@ -12,8 +12,8 @@ Stack decidido, base del monorepo creada y verificada (sin funcionalidades todav
 ## ▶ Siguiente paso exacto
 
 1. El dueño revisa y fusiona los PRs abiertos (primero #1, luego #2).
-2. Confirmar con el dueño el **orden de los hitos** propuesto en [mvp-alcance.md](docs/producto/mvp-alcance.md#hitos-de-construcción-sugeridos) (única pregunta abierta de producto).
-3. **Sesión de diseño (en curso):** ya existe [PRODUCT.md](PRODUCT.md) (verdad del producto para la skill de diseño Impeccable) y 3 direcciones de identidad en `apps/web/.impeccable/mocks/decision/` (A Carril, B Programa, C Estándar; también guardadas como artifact de Deska). **Falta que el dueño elija una.** Después: pulir la elegida, llevarla a `packages/design-tokens` y documentarla en `DESIGN.md`.
+2. ~~Confirmar el orden de los hitos~~: confirmado (ver [mvp-alcance.md](docs/producto/mvp-alcance.md#hitos-de-construcción)).
+3. **Sesión de diseño (en curso):** ya existe [PRODUCT.md](PRODUCT.md) (verdad del producto para la skill de diseño Impeccable) y 3 direcciones de identidad en [`docs/diseno/propuestas-identidad/`](docs/diseno/propuestas-identidad/index.html) (A Carril, B Programa, C Estándar; también guardadas como artifact de Deska). **Falta que el dueño elija una.** Después: pulir la elegida, llevarla a `packages/design-tokens` y documentarla en `DESIGN.md`.
 4. Empezar el **Hito 1: Acceso** (landing + lista de espera + invitaciones + login con Apple, Google y código + administración + eliminar y exportar cuenta) en una rama `feat/acceso`.
    - Desarrollar con **Supabase local** (`npx supabase start`; Docker y la CLI ya funcionan en el equipo). El proyecto en la nube se conecta después.
    - Ya decidido para este hito: correos con **Resend**, invitaciones con enlace y código de un solo uso, administrador definido por la variable `ADMIN_EMAILS`.
@@ -37,9 +37,8 @@ Stack decidido, base del monorepo creada y verificada (sin funcionalidades todav
 
 ## Preguntas abiertas (decisiones pendientes del dueño)
 
-1. **Orden de los hitos** de construcción (propuesto en mvp-alcance.md).
-2. **Identidad visual** (se resuelve en la sesión de diseño). La paleta actual (naranja `brand` + gris `ink`) es provisional.
-3. Modelo concreto de Claude para el coach (decidir al construirlo, con la documentación vigente).
+1. **Identidad visual** (se resuelve en la sesión de diseño). La paleta actual (naranja `brand` + gris `ink`) es provisional.
+2. Modelo concreto de Claude para el coach (decidir al construirlo, con la documentación vigente).
 
 Resueltas el 2026-12-10 en [ADR-0022](docs/adr/0022-decisiones-complementarias-del-mvp.md): PAR-Q de riesgo, después de la carrera A, formato de fuerza y movilidad, umbral de la alerta de costo (100 USD), validación del motor y nombre definitivo.
 

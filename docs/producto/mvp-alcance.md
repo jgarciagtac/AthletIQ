@@ -68,9 +68,9 @@
 - App propia para watchOS o Wear OS.
 - Menores de 18.
 
-## Hitos de construcción sugeridos
+## Hitos de construcción
 
-> **Propuesta, por confirmar.** El orden es técnico: cada hito deja algo usable y prepara el siguiente.
+> **Orden confirmado por el dueño del producto el 2026-12-10.** Cada hito deja algo usable y prepara el siguiente.
 
 1. **Acceso:** landing + lista de espera + invitaciones + login (Apple/Google/código) + sección de administración + eliminar y exportar cuenta.
 2. **Perfil y metas:** onboarding corto, PAR-Q, catálogo de competencias, carreras A/B/C.
