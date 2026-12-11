@@ -23,7 +23,7 @@
 
 - **Motor híbrido:** un motor de reglas arma la estructura (fases, progresión, descargas, taper, topes de seguridad) y Claude personaliza dentro de esos límites.
 - **Modelo de carga:** TSS por sesión + CTL/ATL/TSB.
-- **Sesiones:** natación, ciclismo, carrera y también **fuerza y movilidad guiadas**.
+- **Sesiones:** natación, ciclismo, carrera y también **fuerza y movilidad guiadas** (biblioteca propia de ~40 ejercicios con ilustración o animación y texto).
 - **Pruebas de evaluación** en las semanas 1-2, opcionales por disciplina si ya hay datos recientes. Se repiten al cerrar cada bloque.
 - **Validación de la meta:** si es poco realista, la app avisa con datos y propone una alternativa; el atleta decide.
 - **Visibilidad:** todo el camino por fases y semanas, con detalle completo solo en las próximas 2 semanas.
@@ -50,7 +50,7 @@
 - Chat de **texto y notas de voz**.
 - Tono directo y técnico, que el atleta puede ajustar.
 - Memoria visible y editable: **"Lo que sé de ti"**.
-- **Sin límites de uso en la beta.** El administrador ve el costo de IA por usuario y recibe una alerta si el gasto del mes pasa un umbral.
+- **Sin límites de uso en la beta.** El administrador ve el costo de IA por usuario y recibe una alerta si el gasto del mes pasa un umbral (100 USD al inicio, editable).
 
 ### Plataformas
 

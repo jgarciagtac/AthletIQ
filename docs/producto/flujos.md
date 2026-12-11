@@ -2,7 +2,7 @@
 
 Este documento describe cómo se mueve el atleta por AthletIQ, desde que se entera de la beta hasta el día de la carrera. Las decisiones detrás de cada flujo están en [`docs/adr/`](../adr/README.md).
 
-> Lo marcado como **(propuesto)** no se ha discutido explícitamente con el dueño del producto. Está anotado en "Preguntas abiertas" de [CONTINUAR_AQUI.md](../../CONTINUAR_AQUI.md).
+> Lo marcado como **(propuesto)** todavía no está confirmado por el dueño del producto.
 
 ## Mapa general
 
@@ -38,7 +38,7 @@ flowchart TD
 - Funciona igual en el teléfono y en la web (Supabase Auth).
 - Primer ingreso:
   1. Confirmar que tiene **18 años o más**.
-  2. Responder el **PAR-Q**. Si alguna respuesta indica riesgo, la app recomienda consultar a un médico antes de entrenar fuerte y lo registra. **(Propuesto:** permitir continuar después de aceptar el aviso, sin bloquear.)
+  2. Responder el **PAR-Q**. Si alguna respuesta indica riesgo, la app recomienda consultar a un médico antes de entrenar fuerte y lo registra. Puede continuar después de aceptar el aviso y el coach empieza más conservador ([ADR-0022](../adr/0022-decisiones-complementarias-del-mvp.md)).
   3. Aceptar el aviso de que AthletIQ no sustituye a un médico, los términos y el aviso de privacidad.
 
 ## 3. Onboarding (~2 minutos)
@@ -88,7 +88,7 @@ flowchart LR
 - **Validación de la meta:** se compara la fecha, el volumen actual y el tiempo objetivo con lo alcanzable. Si no es realista, el coach lo explica con datos (por ejemplo: "un Ironman en 5 semanas partiendo de 3 h semanales es de alto riesgo") y propone otro tiempo u otra carrera. El atleta decide; si mantiene su meta, el plan respeta los topes de seguridad.
 - **Estructura:** base → construcción → pico → taper → carrera → recuperación, con semanas de descarga. Las carreras **B/C** se integran como preparación, con miniaperturas o descansos según su prioridad.
 - **Lo que ve el atleta:** todas las fases y semanas hasta la carrera; detalle completo (sesiones con bloques, zonas y objetivos) solo en las **próximas 2 semanas**.
-- **Sesiones de fuerza y movilidad** guiadas, con ejercicios, series y video o ilustración **(propuesto)**.
+- **Sesiones de fuerza y movilidad** guiadas, desde una biblioteca propia (~40 ejercicios iniciales) con ilustración o animación corta y texto, series y repeticiones.
 
 ## 6. Semanas de evaluación (1-2)
 
@@ -161,7 +161,7 @@ Cada una se puede apagar por separado y hay **horario de silencio**.
 ## 13. Metas y carreras
 
 - El atleta puede agregar carreras **B/C**, cambiar la fecha o la carrera A, o marcar una carrera como cancelada. Cualquier cambio en la A es un **cambio grande** y regenera el plan desde la fase actual.
-- **Después de la carrera A (propuesto):** fase de recuperación, resumen de la carrera contra el objetivo, y el coach invita a definir la siguiente meta.
+- **Después de la carrera A:** 1-2 semanas de recuperación, resumen de la carrera contra el objetivo, y el coach propone la siguiente meta.
 
 ## 14. Web
 

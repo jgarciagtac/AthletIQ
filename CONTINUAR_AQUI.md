@@ -12,8 +12,11 @@ Stack decidido, base del monorepo creada y verificada (sin funcionalidades todav
 ## ▶ Siguiente paso exacto
 
 1. El dueño revisa y fusiona los PRs abiertos (primero #1, luego #2).
-2. Confirmar con el dueño el **orden de los hitos** propuesto en [mvp-alcance.md](docs/producto/mvp-alcance.md#hitos-de-construcción-sugeridos).
-3. Empezar el **Hito 1: Acceso** (landing + lista de espera + invitaciones + login con Apple, Google y código + administración + eliminar y exportar cuenta) en una rama `feat/acceso`. Requiere el proyecto de Supabase (ver "Pendientes del dueño").
+2. Confirmar con el dueño el **orden de los hitos** propuesto en [mvp-alcance.md](docs/producto/mvp-alcance.md#hitos-de-construcción-sugeridos) (única pregunta abierta de producto).
+3. **Sesión corta de diseño** (identidad visual: logo, paleta y tipografía) antes de la landing ([ADR-0022](docs/adr/0022-decisiones-complementarias-del-mvp.md)). Al terminar, actualizar `packages/design-tokens`.
+4. Empezar el **Hito 1: Acceso** (landing + lista de espera + invitaciones + login con Apple, Google y código + administración + eliminar y exportar cuenta) en una rama `feat/acceso`.
+   - Desarrollar con **Supabase local** (`npx supabase start`; Docker y la CLI ya funcionan en el equipo). El proyecto en la nube se conecta después.
+   - Ya decidido para este hito: correos con **Resend**, invitaciones con enlace y código de un solo uso, administrador definido por la variable `ADMIN_EMAILS`.
 
 ## Pull Requests abiertos
 
@@ -28,19 +31,17 @@ Stack decidido, base del monorepo creada y verificada (sin funcionalidades todav
 - [ ] Crear la cuenta de **Apple Developer** (necesaria para HealthKit, WorkoutKit, iniciar sesión con Apple y TestFlight). Definir si es persona física o moral.
 - [ ] Crear los proyectos de **Supabase**, **Trigger.dev**, **Railway** y **Vercel**, y una llave de **Anthropic**. Llenar `.env` a partir de `.env.example`.
 - [ ] Clientes OAuth de **Google** (iOS, Android, web).
-- [ ] Dominio y correo de envío (invitaciones, códigos de acceso, alertas).
+- [ ] **Comprar el dominio de AthletIQ** (el nombre es definitivo) y asegurar el nombre en tiendas y redes. Cuenta de **Resend** para el correo de envío.
+- [ ] Buscar un **entrenador certificado** que revise las reglas del motor antes de abrir la beta.
 - [ ] Términos y condiciones y aviso de privacidad (datos de salud = datos sensibles, LFPDPPP), con asesoría legal.
 
 ## Preguntas abiertas (decisiones pendientes del dueño)
 
 1. **Orden de los hitos** de construcción (propuesto en mvp-alcance.md).
-2. **PAR-Q con respuesta de riesgo:** ¿se bloquea o se permite continuar con aviso? (propuesta: continuar con aviso).
-3. **Después de la carrera A:** propuesta de recuperación + resumen + invitación a la siguiente meta.
-4. **Fuerza y movilidad:** ¿video, ilustración o texto? ¿De dónde sale el contenido?
-5. **Identidad visual:** logo, paleta definitiva, tipografía. La paleta actual (naranja `brand` + gris `ink`) es provisional.
-6. **Umbral de la alerta de costo de IA** (monto mensual).
-7. ¿Quién valida las reglas del motor de entrenamiento (entrenador certificado, literatura)?
-8. Modelo concreto de Claude para el coach (decidir al construirlo, con la documentación vigente).
+2. **Identidad visual** (se resuelve en la sesión de diseño). La paleta actual (naranja `brand` + gris `ink`) es provisional.
+3. Modelo concreto de Claude para el coach (decidir al construirlo, con la documentación vigente).
+
+Resueltas el 2026-12-10 en [ADR-0022](docs/adr/0022-decisiones-complementarias-del-mvp.md): PAR-Q de riesgo, después de la carrera A, formato de fuerza y movilidad, umbral de la alerta de costo (100 USD), validación del motor y nombre definitivo.
 
 ## Pendientes técnicos
 
