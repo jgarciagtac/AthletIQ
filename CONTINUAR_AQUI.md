@@ -3,18 +3,20 @@
 > **Para cualquier agente de IA:** este es el punto de partida. Léelo completo antes de hacer cualquier cosa y **reescríbelo al cerrar tu sesión** (protocolo en [AGENTS.md](AGENTS.md)).
 
 - **Última actualización:** 2026-12-11, Claude Code (Opus 5.5)
-- **Última sesión:** [2026-12-11: Decisiones complementarias e identidad visual](docs/bitacora/2026-12-11-identidad-visual.md)
+- **Última sesión:** [2026-12-11 (2): Identidad visual, ronda 3](docs/bitacora/2026-12-11-identidad-visual-ronda-3.md)
 
 ## Estado en una frase
 
-El stack, el flujo del MVP, el orden de los hitos y la base del sistema de diseño (paleta, tipografía y estilo de componentes) están decididos. **La identidad visual sigue en iteración:** la ronda 2 (logotipos y vistas) no convenció al dueño. Todavía no hay código de producto.
+El stack, el flujo del MVP, el orden de los hitos y la base del sistema de diseño (paleta, tipografía y estilo de componentes) están decididos. **La identidad visual sigue en iteración:** la ronda 3 (logotipos Dorsal, Pista y Cinta; temporada en horas en tres versiones; semana pulida) espera la elección del dueño. Todavía no hay código de producto.
 
 ## ▶ Siguiente paso exacto
 
-1. **Preguntar al dueño qué no le convence de la ronda 2**, por separado: logotipos y luego componentes, temporada, semana y "Hoy". La sesión anterior cerró sin saber el porqué. Preguntar con opciones cortas.
-   - Ronda 2: [`docs/diseno/propuestas-identidad/sistema.html`](docs/diseno/propuestas-identidad/sistema.html). Ronda 1: [`index.html`](docs/diseno/propuestas-identidad/index.html). Las dos están en el artifact de Deska "AthletIQ · Identidad visual"; para cambios, agregar una **nueva revisión a ese mismo artifact**.
-   - Base ya aprobada (no volver a decidir): la paleta de Carril (`#F3F7F7`, `#0D2B45`, `#CFE7EA`, `#1C6E7D`, `#F2C230` y `#06182A` para el modo oscuro), Barlow con Barlow Semi Condensed para cifras, botones y campos redondeados, íconos de Carril, la sesión en bloques al estilo TrainingPeaks y la temporada en "el terreno de cada deporte".
-   - El dueño quiere lectura fácil, poco "diseño gráfico", animaciones sutiles y un estilo propio que no sea genérico de fitness.
+1. **Recoger la elección del dueño sobre la ronda 3** ([`ronda-3.html`](docs/diseno/propuestas-identidad/ronda-3.html), artifact de Deska "AthletIQ · Identidad visual"; para cambios, agregar una **nueva revisión a ese mismo artifact**).
+   - Logotipo: Dorsal (recomendado), Pista o Cinta.
+   - Temporada: A · Solo las fases, B · Horas por semana o C · Tabla de fases.
+   - Semana pulida: ¿aprobada?
+   - Base ya aprobada (no volver a decidir): la paleta de Carril (`#F3F7F7`, `#0D2B45`, `#CFE7EA`, `#1C6E7D`, `#F2C230` y `#06182A` para el modo oscuro), Barlow con Barlow Semi Condensed para cifras, botones y campos redondeados, íconos de Carril, la sesión en bloques al estilo TrainingPeaks, la vista semanal y la pantalla "Hoy".
+   - Lo que pidió el dueño: lectura fácil, poco "diseño gráfico", **una sola unidad (horas) con cada número con su unidad**, nada de ilustraciones, animaciones sutiles y un estilo propio que no sea genérico de fitness.
 2. Con el diseño aprobado: actualizar `packages/design-tokens`, escribir `DESIGN.md` (documentador de la skill Impeccable) y empezar los componentes.
 3. El dueño revisa y fusiona los PRs #1 y #2.
 4. Empezar el **Hito 1: Acceso** en una rama `feat/acceso`: landing + lista de espera + invitaciones + login con Apple, Google y código + administración + eliminar y exportar cuenta.
@@ -40,7 +42,7 @@ El stack, el flujo del MVP, el orden de los hitos y la base del sistema de dise�
 
 ## Preguntas abiertas (decisiones pendientes del dueño)
 
-1. **Identidad visual:** logotipo y aprobación de la ronda 2. La paleta naranja/gris que hoy está en `packages/design-tokens` es provisional y será reemplazada por la de Carril.
+1. **Identidad visual:** logotipo y versión de temporada de la ronda 3. La paleta naranja/gris que hoy está en `packages/design-tokens` es provisional y será reemplazada por la de Carril.
 2. Modelo concreto de Claude para el coach (decidir al construirlo, con la documentación vigente).
 
 ## Pendientes técnicos
@@ -65,6 +67,6 @@ El stack, el flujo del MVP, el orden de los hitos y la base del sistema de dise�
 ## Mapa de documentación
 
 - Producto: [PRODUCT.md](PRODUCT.md) · [visión](docs/producto/vision.md) · [alcance del MVP](docs/producto/mvp-alcance.md) · [flujos](docs/producto/flujos.md)
-- Diseño: [propuestas de identidad](docs/diseno/propuestas-identidad/index.html)
+- Diseño: [propuestas de identidad](docs/diseno/propuestas-identidad/index.html) · [ronda 3](docs/diseno/propuestas-identidad/ronda-3.html)
 - Arquitectura: [vista general](docs/arquitectura/vision-general.md) · [ADRs](docs/adr/README.md)
 - Historial: [bitácora](docs/bitacora/README.md)
