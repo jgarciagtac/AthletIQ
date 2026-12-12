@@ -31,9 +31,12 @@ AthletIQ/
 │
 ├── apps/                Aplicaciones que se despliegan
 │   ├── mobile/          App iOS y Android (Expo SDK 58 + Expo Router + NativeWind)
-│   │   ├── src/app/         Rutas: cada archivo es una pantalla; _layout.tsx define la navegación
-│   │   ├── src/components/  Componentes de la app (planeado)
-│   │   ├── src/lib/         Lógica de la app: hooks, sesión, acceso a la API (planeado)
+│   │   ├── src/app/         Rutas: cada archivo es una pantalla; _layout.tsx carga fuentes y navegación
+│   │   ├── src/app/dev/     Catálogo interno de componentes (solo en desarrollo)
+│   │   ├── src/components/ui/  Componentes atómicos de React Native Reusables ajustados a DESIGN.md (ADR-0025)
+│   │   ├── src/components/  Componentes compuestos de la app (planeado)
+│   │   ├── src/lib/         Lógica de la app; utils.ts (cn) y theme.ts (colores de la navegación)
+│   │   ├── components.json  Configuración de React Native Reusables
 │   │   ├── assets/images/   Íconos de la app, splash y favicon
 │   │   └── app.json         Configuración de Expo (las carpetas ios/ y android/ se generan; no se editan)
 │   ├── web/             Web de escritorio, landing y administración (Next.js 16.5 + Tailwind 4)
@@ -74,22 +77,23 @@ AthletIQ/
 
 ## 3. Dónde va cada cosa
 
-| Si vas a crear…                                   | Va en                                                                           |
-| ------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Una pantalla del teléfono                         | `apps/mobile/src/app/` (las pestañas, en un grupo `(tabs)/`)                    |
-| Una página web, de la landing o de administración | `apps/web/src/app/` (grupos de rutas `(marketing)`, `(app)`, `admin`)           |
-| Un componente atómico de la web                   | `pnpm dlx shadcn@latest add -c apps/web <nombre>` y ajustarlo a `DESIGN.md`     |
-| Un componente visual compuesto                    | `src/components/` de su app (web y móvil no comparten componentes; ADR-0003)    |
-| Un endpoint de la API                             | `apps/api/src/routes/<dominio>.ts`, montado en `app.ts`                         |
-| Una tarea programada o pesada                     | `apps/jobs/src/trigger/<tarea>.ts`                                              |
-| Una regla de entrenamiento o un cálculo de carga  | `packages/engine` (TypeScript puro, con pruebas junto: `*.test.ts`)             |
-| Un tipo o validación Zod que usan varias apps     | `packages/shared/src/`                                                          |
-| Una tabla de la base de datos                     | `packages/db/src/schema/<tabla>.ts` y luego `pnpm db:generate`                  |
-| Un texto que ve el usuario                        | `packages/i18n/src/locales/es.ts` (y su traducción en `en.ts`)                  |
-| Un color, una fuente o un radio                   | `packages/design-tokens/index.js` + `index.d.ts`, y documentarlo en `DESIGN.md` |
-| Una variable de entorno                           | `.env.example` (con comentario) y la validación en `env.ts` de su app           |
-| Una decisión importante                           | `docs/adr/NNNN-titulo.md` con la plantilla, y actualizar el índice              |
-| Una propuesta de diseño para el dueño             | `docs/diseno/` (nunca en carpetas ocultas: el artifact se ve en blanco)         |
+| Si vas a crear…                                   | Va en                                                                               |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Una pantalla del teléfono                         | `apps/mobile/src/app/` (las pestañas, en un grupo `(tabs)/`)                        |
+| Una página web, de la landing o de administración | `apps/web/src/app/` (grupos de rutas `(marketing)`, `(app)`, `admin`)               |
+| Un componente atómico de la web                   | `pnpm dlx shadcn@latest add -c apps/web <nombre>` y ajustarlo a `DESIGN.md`         |
+| Un componente atómico del teléfono                | `pnpm dlx @react-native-reusables/cli@0.7.1 add -c apps/mobile <nombre>` (ADR-0025) |
+| Un componente visual compuesto                    | `src/components/` de su app (web y móvil no comparten componentes; ADR-0003)        |
+| Un endpoint de la API                             | `apps/api/src/routes/<dominio>.ts`, montado en `app.ts`                             |
+| Una tarea programada o pesada                     | `apps/jobs/src/trigger/<tarea>.ts`                                                  |
+| Una regla de entrenamiento o un cálculo de carga  | `packages/engine` (TypeScript puro, con pruebas junto: `*.test.ts`)                 |
+| Un tipo o validación Zod que usan varias apps     | `packages/shared/src/`                                                              |
+| Una tabla de la base de datos                     | `packages/db/src/schema/<tabla>.ts` y luego `pnpm db:generate`                      |
+| Un texto que ve el usuario                        | `packages/i18n/src/locales/es.ts` (y su traducción en `en.ts`)                      |
+| Un color, una fuente o un radio                   | `packages/design-tokens/index.js` + `index.d.ts`, y documentarlo en `DESIGN.md`     |
+| Una variable de entorno                           | `.env.example` (con comentario) y la validación en `env.ts` de su app               |
+| Una decisión importante                           | `docs/adr/NNNN-titulo.md` con la plantilla, y actualizar el índice                  |
+| Una propuesta de diseño para el dueño             | `docs/diseno/` (nunca en carpetas ocultas: el artifact se ve en blanco)             |
 
 **No crees carpetas nuevas en la raíz, en `apps/` ni en `packages/` sin un ADR.** Dentro de una app o un paquete, sigue la estructura de arriba.
 
@@ -119,6 +123,7 @@ AthletIQ/
 | `npx supabase start`                            | Supabase local (Docker) para desarrollar        |
 
 - **shadcn/ui (web):** el CLI sobrescribe archivos, así que haz commit antes de `add`. Los colores de shadcn (`--primary`…) se cambian en `semantic` de `packages/design-tokens`, nunca en `globals.css`.
+- **React Native Reusables (móvil):** también sobrescribe archivos (commit antes de `add`). Sus variables de color se generan en `apps/mobile/tailwind.config.js` desde los mismos tokens. Cada peso de Barlow es una fuente aparte: usa `font-semibold`, `font-bold`… (ya apuntan al archivo correcto) y no combines `font-numeric` con un peso. Su `doctor` avisa de variables "faltantes": es esperado.
 - **Dependencias de la app móvil:** `pnpm exec expo install <paquete>` (no `pnpm add`).
 - **Versiones compartidas** (TypeScript, Zod, `@types/node`): en el `catalog` de `pnpm-workspace.yaml`, y en cada `package.json` con `"catalog:"`.
 - pnpm 12 rechaza paquetes publicados hace menos de un día. Si falla por `minimumReleaseAge`, usa una versión anterior; **no desactives la política**.

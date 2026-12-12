@@ -30,3 +30,4 @@ Cada decisión importante queda en un archivo `NNNN-titulo.md` con contexto, opc
 | [0022](0022-decisiones-complementarias-del-mvp.md)           | PAR-Q de riesgo, post-carrera, biblioteca de fuerza, alerta 100 USD, validación del motor, nombre | Aceptado |
 | [0023](0023-identidad-visual.md)                             | Identidad visual: logotipo Atleta, paleta de Carril, Barlow, temporada en horas o km              | Aceptado |
 | [0024](0024-shadcn-ui-componentes-web.md)                    | shadcn/ui (Radix) para los componentes atómicos de la web                                         | Aceptado |
+| [0025](0025-react-native-reusables-movil.md)                 | React Native Reusables para los componentes atómicos de la app móvil                              | Aceptado |

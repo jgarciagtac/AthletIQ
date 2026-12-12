@@ -9,3 +9,4 @@ apps/mobile/android
 packages/db/drizzle
 apps/web/next-env.d.ts
 docs/diseno/propuestas-identidad
+apps/mobile/expo-env.d.ts

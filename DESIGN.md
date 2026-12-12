@@ -214,7 +214,9 @@ Las variantes propias son:
 - Badge: `success`, `warning`, `destructive`, `outline` (descanso) y `today`.
 - Button: `default`, `secondary`, `outline` (fantasma), `ghost`, `destructive` y `link`.
 
-Puedes ver todos los componentes en `/dev/componentes`, solo en desarrollo.
+**Implementación en el teléfono:** React Native Reusables, la versión de shadcn para React Native ([ADR-0025](docs/adr/0025-react-native-reusables-movil.md)), en `apps/mobile/src/components/ui/`. Usa los mismos roles, variantes y medidas que la web. Diferencias propias del teléfono: el campo enfocado solo cambia el borde a Carril (React Native no dibuja el halo Boya), y `Text` trae la jerarquía como variantes (`display`, `headline`, `title`, `lead`, `label`, `small`, `muted`, `numeric`).
+
+Puedes ver todos los componentes en `/dev/componentes`, solo en desarrollo, tanto en la web como en el teléfono.
 
 ### Logotipo
 
