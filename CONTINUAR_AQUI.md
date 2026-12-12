@@ -2,23 +2,22 @@
 
 > **Para cualquier agente de IA:** este es el punto de partida. Léelo completo antes de hacer cualquier cosa y **reescríbelo al cerrar tu sesión** (protocolo en [AGENTS.md](AGENTS.md)).
 
-- **Última actualización:** 2026-12-11, Claude Code (Opus 5.5)
-- **Última sesión:** [2026-12-11 (2): Identidad visual, rondas 3 y 4 (aprobada)](docs/bitacora/2026-12-11-identidad-visual-ronda-3.md)
+- **Última actualización:** 2026-12-12, Claude Code (Opus 5.5)
+- **Última sesión:** [2026-12-12: Componentes atómicos de la app móvil](docs/bitacora/2026-12-12-componentes-movil.md)
 
 ## Estado en una frase
 
-El stack, el flujo del MVP, el orden de los hitos y **la identidad visual** están decididos ([ADR-0023](docs/adr/0023-identidad-visual.md)). Los tokens de diseño y `DESIGN.md` están en el PR #3, el nuevo `AGENTS.md` (mapa de carpetas y dónde va cada cosa) en el #4, y los **componentes atómicos de la web con shadcn/ui** (ADR-0024) en el #5. Todavía no hay código de producto.
+El stack, el flujo del MVP, el orden de los hitos y **la identidad visual** están decididos ([ADR-0023](docs/adr/0023-identidad-visual.md)). Los tokens de diseño y `DESIGN.md` están en el PR #3, el nuevo `AGENTS.md` (mapa de carpetas y dónde va cada cosa) en el #4, los **componentes atómicos de la web con shadcn/ui** (ADR-0024) en el #5 y los **del teléfono con React Native Reusables** (ADR-0025) en el #6. Todavía no hay código de producto.
 
 ## ▶ Siguiente paso exacto
 
-1. **El dueño revisa y fusiona los PRs #1, #2, #3, #4 y #5, en ese orden** (están apilados). Puede ver los componentes con `pnpm dev:web` en `/dev/componentes`.
-2. **Decidir el equivalente de shadcn para la app móvil** (pregunta abierta 1).
+1. **El dueño revisa y fusiona los PRs #1 a #6, en ese orden** (están apilados). Puede ver los componentes en `/dev/componentes`: en la web con `pnpm dev:web` y en el teléfono con `pnpm dev:mobile`.
+2. **Probar la app móvil en un dispositivo o simulador** (iOS y Android): fuentes Barlow, menús que usan `PortalHost` (Select, Tooltip, Dialog) y tema oscuro.
 3. Empezar el **Hito 1: Acceso** en una rama `feat/acceso` (desde `master` ya fusionado, o apilada sobre #5): landing + lista de espera + invitaciones + login con Apple, Google y código + administración + eliminar y exportar cuenta.
    - **Diseño:** sigue [`DESIGN.md`](DESIGN.md) y la skill Impeccable. La landing es una superficie "Persuade": hay que proponerle al dueño la estructura antes de construirla.
    - Desarrollar con **Supabase local** (`npx supabase start`; Docker y la CLI funcionan en el equipo).
    - Ya decidido: correos con **Resend**, invitaciones con enlace y código de un solo uso, administrador definido por `ADMIN_EMAILS`.
 4. Antes o durante el Hito 1 (pendientes del sistema de diseño):
-   - Cargar Barlow en la app móvil (`pnpm exec expo install expo-font @expo-google-fonts/barlow`, más Semi Condensed y Condensed).
    - Producir los archivos del logotipo: SVG y PNG del símbolo Atleta con el nombre, ícono de la app, favicon y versiones clara y oscura. La referencia es `#m-atleta` en [`ronda-4.html`](docs/diseno/propuestas-identidad/ronda-4.html).
 
 ## Identidad visual aprobada (no volver a decidir)
@@ -45,6 +44,7 @@ El stack, el flujo del MVP, el orden de los hitos y **la identidad visual** est�
 | [#3](https://github.com/jgarciagtac/AthletIQ/pull/3) | `feat/sistema-de-diseno`         | Tokens de diseño aprobados, Barlow en la web y DESIGN.md (apilado sobre #2)                                        |
 | [#4](https://github.com/jgarciagtac/AthletIQ/pull/4) | `docs/agents-estructura`         | AGENTS.md con el mapa de carpetas, dónde va cada cosa y reglas de importación (apilado sobre #3)                   |
 | [#5](https://github.com/jgarciagtac/AthletIQ/pull/5) | `feat/componentes-web`           | shadcn/ui (Radix): 23 componentes atómicos ajustados a DESIGN.md y catálogo en /dev/componentes (apilado sobre #4) |
+| [#6](https://github.com/jgarciagtac/AthletIQ/pull/6) | `feat/componentes-movil`         | React Native Reusables: 24 componentes atómicos, Barlow cargada y catálogo en /dev/componentes (apilado sobre #5)  |
 
 ## Pendientes del dueño (acciones humanas)
 
@@ -58,8 +58,7 @@ El stack, el flujo del MVP, el orden de los hitos y **la identidad visual** est�
 
 ## Preguntas abiertas (decisiones pendientes del dueño)
 
-1. **Componentes de la app móvil:** ¿React Native Reusables (la versión de shadcn para React Native, con NativeWind) u otra opción? La web ya usa shadcn/ui con Radix (ADR-0024).
-2. Modelo concreto de Claude para el coach (decidir al construirlo, con la documentación vigente).
+1. Modelo concreto de Claude para el coach (decidir al construirlo, con la documentación vigente).
 
 ## Pendientes técnicos
 
@@ -74,10 +73,10 @@ El stack, el flujo del MVP, el orden de los hitos y **la identidad visual** est�
 ## Avisos para el agente
 
 - **Preguntas al dueño:** siempre como opciones seleccionables, con **etiquetas cortas y sin el símbolo "→"** (las tarjetas con flechas o textos largos no le aparecen). Verifica que lleguen todas las respuestas y repite las que falten.
-- **Diseño:** usa la skill Impeccable con `PRODUCT.md`. Los archivos de trabajo de la skill (`apps/web/.impeccable/`) no se versionan. Las propuestas para el dueño van en `docs/diseno/`, nunca en carpetas ocultas (el artifact se ve en blanco).
+- **Diseño:** usa la skill Impeccable con `PRODUCT.md`. Los archivos de trabajo de la skill (`.impeccable/`) no se versionan. Las propuestas para el dueño van en `docs/diseno/`, nunca en carpetas ocultas (el artifact se ve en blanco).
 - **Versiones:** Expo SDK 58, React Native 0.88, Next.js 16.5, Hono 5, TypeScript 6, Tailwind 4 (web) y Tailwind 3 (NativeWind), pnpm 12. **Consulta la documentación vigente; no confíes en tu memoria.**
 - pnpm 12 rechaza paquetes publicados hace menos de un día; si falla una instalación por `minimumReleaseAge`, usa una versión anterior. **No desactives la política.**
-- En `apps/mobile`, instala dependencias con `pnpm exec expo install`.
+- En `apps/mobile`, instala dependencias con `pnpm exec expo install`. Los componentes atómicos se agregan con el CLI de React Native Reusables (ver AGENTS.md); haz commit antes, porque sobrescribe archivos.
 - La bitácora documenta problemas ya resueltos: revísala antes de volver a investigar uno.
 
 ## Mapa de documentación

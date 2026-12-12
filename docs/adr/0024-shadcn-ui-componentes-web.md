@@ -39,5 +39,5 @@ Se eligió **Radix** sobre Base UI por madurez y documentación, y porque React 
   - Progreso y carga: progress, skeleton y spinner.
   - Otros: separator, avatar, tooltip, kbd y card.
 - Los componentes compuestos (dialog, sheet, dropdown-menu, sonner…) se agregan cuando una pantalla los necesite.
-- shadcn es solo para la web. La app móvil necesita su propio equivalente: queda como decisión pendiente.
+- shadcn es solo para la web. El equivalente de la app móvil es React Native Reusables ([ADR-0025](0025-react-native-reusables-movil.md)).
 - Catálogo interno, solo en desarrollo: `/dev/componentes`.
