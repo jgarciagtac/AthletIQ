@@ -1,0 +1,6 @@
+@import 'tailwindcss';
+@config '../../tailwind.config.ts';
+
+body {
+  @apply bg-white text-ink-900 dark:bg-ink-900 dark:text-ink-50;
+}

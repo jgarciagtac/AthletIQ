@@ -1,0 +1,31 @@
+# Dependencias
+node_modules/
+
+# Turborepo
+.turbo/
+
+# Builds
+dist/
+.next/
+out/
+build/
+
+# Variables de entorno (solo se versiona .env.example)
+.env
+.env*.local
+
+# Expo / nativo
+.expo/
+/apps/mobile/ios
+/apps/mobile/android
+
+# Trigger.dev
+.trigger/
+
+# TypeScript
+*.tsbuildinfo
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+*.log

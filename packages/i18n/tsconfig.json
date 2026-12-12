@@ -1,0 +1,4 @@
+{
+  "extends": "@athletiq/tsconfig/base.json",
+  "include": ["src"]
+}

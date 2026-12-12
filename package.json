@@ -1,0 +1,27 @@
+{
+  "name": "athletiq",
+  "private": true,
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:web": "turbo run dev --filter=@athletiq/web",
+    "dev:mobile": "turbo run dev --filter=@athletiq/mobile",
+    "dev:api": "turbo run dev --filter=@athletiq/api",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:generate": "pnpm --filter @athletiq/db generate",
+    "db:migrate": "pnpm --filter @athletiq/db migrate",
+    "db:studio": "pnpm --filter @athletiq/db studio"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2",
+    "turbo": "^2.11.14",
+    "typescript": "catalog:"
+  }
+}
