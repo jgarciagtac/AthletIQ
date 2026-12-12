@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AthletIQ · Sistema de diseño · Ronda 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;0,700;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tile: #f3f7f7; --tile-line: #dfe9ea; --white: #fff;
+    --navy: #0d2b45; --navy-2: #2b4a63; --ink-soft: #46627a;
+    --water: #cfe7ea; --water-2: #9fd0d6; --water-deep: #1c6e7d; --float: #f2c230;
+    --ok: #1f8a5b; --warn: #c27a00; --miss: #b4423a;
+    --z1: #b9dde1; --z2: #6fbac3; --z3: #2c8a98; --z4: #0d2b45; --z5: #f2c230;
+    --r-btn: 14px; --r-card: 16px; --r-chip: 999px;
+    --font: 'Barlow', system-ui, sans-serif; --num: 'Barlow Semi Condensed', 'Barlow', sans-serif;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+  body { font-family: var(--font); color: var(--navy); background: var(--tile); font-feature-settings: 'tnum' 1; }
+  ::selection { background: var(--float); color: var(--navy); }
+  :focus-visible { outline: 3px solid var(--float); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1328px; margin: 0 auto; padding: 0 56px; }
+  section { padding: 72px 0; }
+  section + section { border-top: 1px solid var(--tile-line); }
+  h1 { font-size: 46px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.04; }
+  h2 { font-size: 34px; font-weight: 600; letter-spacing: -0.02em; }
+  .sub { margin-top: 8px; font-size: 18px; line-height: 1.5; color: var(--ink-soft); max-width: 70ch; }
+  .intro { padding: 64px 0 24px; }
+
+  /* ---------- Logos ---------- */
+  .logos { margin-top: 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .logo-card { background: var(--white); border: 1px solid var(--tile-line); border-radius: var(--r-card); overflow: hidden; display: flex; flex-direction: column; }
+  .logo-stage { height: 150px; display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .logo-stage.dark { background: #06182a; color: #e8f1f2; }
+  .logo-stage.light { color: var(--navy); }
+  .wm { font-family: var(--num); font-weight: 700; font-style: italic; font-size: 34px; letter-spacing: -0.01em; }
+  .wm.up { font-style: normal; font-family: var(--font); font-weight: 700; }
+  .logo-info { padding: 16px 18px 18px; border-top: 1px solid var(--tile-line); }
+  .logo-info b { font-size: 18px; font-weight: 600; }
+  .logo-info p { margin-top: 4px; font-size: 15px; line-height: 1.45; color: var(--ink-soft); }
+  .appicons { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
+
+  /* ---------- Atoms ---------- */
+  .atoms { margin-top: 32px; display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 18px; }
+  .panel { background: var(--white); border: 1px solid var(--tile-line); border-radius: var(--r-card); padding: 22px; }
+  .panel h3 { font-size: 16px; font-weight: 600; color: var(--ink-soft); margin-bottom: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .row + .row { margin-top: 12px; }
+  .btn { height: 52px; padding: 0 22px; border-radius: var(--r-btn); border: 0; font: 600 17px var(--font); display: inline-flex; align-items: center; gap: 10px; cursor: pointer; transition: transform .25s var(--ease), background .2s, box-shadow .25s var(--ease); }
+  .btn svg { width: 20px; height: 20px; }
+  .btn.pri { background: var(--navy); color: #fff; }
+  .btn.pri:hover { background: #0a2236; transform: translateY(-1px); box-shadow: 0 10px 20px -12px rgba(13,43,69,.6); }
+  .btn.sec { background: var(--water); color: var(--navy); }
+  .btn.sec:hover { background: var(--water-2); }
+  .btn.ghost { background: transparent; color: var(--navy); box-shadow: inset 0 0 0 1.5px var(--navy); }
+  .btn.ghost:hover { background: var(--tile); }
+  .btn.sm { height: 40px; padding: 0 16px; font-size: 15px; border-radius: 12px; }
+  .btn[disabled] { background: #dfe7ea; color: #7b93a5; cursor: not-allowed; transform: none; box-shadow: none; }
+  .field { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+  .field label { font-size: 14px; font-weight: 600; }
+  .field input { height: 52px; border: 1.5px solid #a9bfcc; border-radius: var(--r-btn); padding: 0 14px; font: 500 17px var(--font); color: var(--navy); background: var(--tile); transition: border-color .2s, box-shadow .2s; }
+  .field input::placeholder { color: #5f7b90; }
+  .field input:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 4px rgba(242,194,48,.55); }
+  .field.err input { border-color: var(--miss); }
+  .field .msg { font-size: 14px; color: var(--miss); }
+  .chip { height: 34px; padding: 0 12px; border-radius: var(--r-chip); display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; background: var(--tile); border: 1px solid var(--tile-line); }
+  .chip svg { width: 18px; height: 18px; }
+  .chip.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .zchip { height: 26px; padding: 0 10px; border-radius: 8px; font-family: var(--num); font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; }
+  .st { height: 28px; padding: 0 10px; border-radius: var(--r-chip); display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; }
+  .st svg { width: 15px; height: 15px; }
+  .st.ok { background: #dcefe5; color: #145c3c; }
+  .st.part { background: #f8ecd2; color: #7a4d00; }
+  .st.miss { background: #f6dedb; color: #8a2f28; }
+  .st.rest { background: var(--tile); color: var(--ink-soft); border: 1px solid var(--tile-line); }
+  .st.today { background: var(--float); color: var(--navy); }
+
+  /* ---------- Season ---------- */
+  .tabs { margin-top: 28px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .tab { height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid var(--tile-line); background: var(--white); font: 600 16px var(--font); color: var(--navy); display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+  .tab svg { width: 20px; height: 20px; }
+  .tab:hover { border-color: var(--navy); }
+  .tab[aria-selected="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .season { margin-top: 18px; background: var(--white); border: 1.5px solid var(--navy); border-radius: 18px; overflow: hidden; display: grid; grid-template-columns: 1fr 200px; }
+  .season-main { padding: 18px 22px 16px; min-height: 380px; }
+  .season-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .season-top h3 { font-size: 20px; font-weight: 600; }
+  .season-top span { font-family: var(--num); font-size: 15px; color: var(--ink-soft); }
+  .season-race { background: var(--navy); color: #fff; padding: 22px 20px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; }
+  .season-race small { font-family: var(--num); font-size: 15px; color: #bcd6e2; }
+  .season-race strong { font-size: 26px; font-weight: 600; line-height: 1.05; letter-spacing: -0.01em; }
+  .season-race .meta { margin-top: 10px; font-family: var(--num); font-size: 15px; color: #e8f1f2; border-top: 1px solid #2b4a63; padding-top: 10px; }
+  .chart { width: 100%; height: auto; display: block; margin-top: 10px; }
+  .chart text { font-family: var(--num); }
+  .view { animation: viewIn .45s var(--ease) both; }
+  @keyframes viewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .grow { transform-box: fill-box; transform-origin: bottom; animation: grow .7s var(--ease) both; }
+  @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  .draw { stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: draw 1.4s var(--ease) .1s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .fadein { animation: fadein .9s var(--ease) .3s both; }
+  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+  .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.2s ease-out infinite; }
+  @keyframes pulse { 0% { transform: scale(1); opacity: .55; } 70% { transform: scale(2.6); opacity: 0; } 100% { opacity: 0; } }
+  .legend { margin-top: 8px; display: flex; gap: 16px; font-size: 13px; color: var(--ink-soft); }
+  .legend span { display: inline-flex; gap: 6px; align-items: center; }
+  .legend i { width: 14px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  /* ---------- Week ---------- */
+  .week { margin-top: 28px; background: var(--white); border: 1px solid var(--tile-line); border-radius: 18px; padding: 22px; }
+  .week-head { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 24px; align-items: end; padding-bottom: 18px; border-bottom: 1px solid var(--tile-line); }
+  .week-head h3 { font-size: 22px; font-weight: 600; }
+  .week-head p { font-size: 15px; color: var(--ink-soft); }
+  .kpi b { display: block; font-family: var(--num); font-weight: 700; font-size: 30px; letter-spacing: -0.01em; }
+  .kpi span { font-size: 14px; color: var(--ink-soft); }
+  .meter { margin-top: 8px; height: 8px; border-radius: 4px; background: var(--tile); overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--navy); border-radius: 4px; transform-origin: left; animation: fill 1s var(--ease) .2s both; }
+  @keyframes fill { from { transform: scaleX(0); } }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 18px; }
+  .day { border: 1px solid var(--tile-line); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-height: 190px; background: var(--tile); transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+  .day:hover { transform: translateY(-2px); box-shadow: 0 12px 22px -16px rgba(13,43,69,.5); }
+  .day.is-today { background: #fff; border: 2px solid var(--navy); }
+  .day .dn { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; }
+  .day .dn em { font-style: normal; font-family: var(--num); color: var(--ink-soft); font-weight: 500; }
+  .day .sess { display: flex; gap: 8px; align-items: center; font-size: 15px; font-weight: 600; line-height: 1.2; }
+  .day .sess svg { width: 20px; height: 20px; flex: none; }
+  .day .pd { font-family: var(--num); font-size: 14px; color: var(--ink-soft); }
+  .day .mini { display: flex; align-items: flex-end; gap: 2px; height: 26px; margin-top: auto; }
+  .day .mini i { display: block; border-radius: 2px; }
+  .coachnote { margin-top: 16px; display: flex; gap: 12px; align-items: flex-start; background: var(--water); border-radius: 14px; padding: 14px 16px; font-size: 16px; line-height: 1.45; }
+  .coachnote svg { width: 22px; height: 22px; flex: none; margin-top: 1px; }
+
+  /* ---------- Phones ---------- */
+  .phones { display: flex; gap: 48px; justify-content: center; margin-top: 32px; }
+  .phone { width: 390px; height: 844px; border-radius: 52px; border: 10px solid #0b1620; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(6,24,42,.5); }
+  .scr { height: 100%; display: flex; flex-direction: column; background: var(--bg); color: var(--fg); }
+  .p-light { --bg: var(--tile); --fg: var(--navy); --muted: var(--ink-soft); --card: #fff; --line: var(--tile-line); --soft: var(--water); }
+  .p-dark { --bg: #06182a; --fg: #e8f1f2; --muted: #9fbccb; --card: #0c2236; --line: #17324a; --soft: #0f3a4a; --z4: #e8f1f2; --z1: #3d6f80; --z2: #4f9aa5; }
+  .status { height: 50px; display: flex; justify-content: space-between; align-items: center; padding: 0 30px; font-weight: 600; font-size: 16px; }
+  .status .isl { width: 120px; height: 34px; background: #000; border-radius: 20px; }
+  .ph-body { flex: 1; padding: 6px 20px 0; overflow: hidden; }
+  .ph-date { font-size: 15px; color: var(--muted); font-weight: 500; }
+  .ph-title { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; margin: 2px 0 6px; }
+  .ph-pill { display: inline-flex; font-family: var(--num); font-weight: 600; font-size: 14px; background: var(--soft); padding: 5px 10px; border-radius: 8px; }
+  .session { margin-top: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+  .s-head { display: flex; align-items: center; gap: 10px; }
+  .s-head svg { width: 26px; height: 26px; }
+  .s-head h3 { font-size: 20px; font-weight: 600; }
+  .s-meta { margin-top: 2px; font-family: var(--num); font-size: 15px; color: var(--muted); }
+  .blocks { display: flex; align-items: flex-end; gap: 3px; height: 70px; margin-top: 14px; }
+  .blocks i { display: block; border-radius: 4px; }
+  .axis { display: flex; justify-content: space-between; font-family: var(--num); font-size: 12px; color: var(--muted); margin-top: 5px; }
+  .steps { list-style: none; margin-top: 8px; font-size: 14.5px; }
+  .steps li { display: grid; grid-template-columns: 10px 1fr auto; gap: 8px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); }
+  .steps i { width: 10px; height: 10px; border-radius: 3px; display: block; }
+  .steps b { font-weight: 600; }
+  .steps em { font-style: normal; font-family: var(--num); color: var(--muted); white-space: nowrap; }
+  .why { margin-top: 10px; background: var(--soft); border-radius: 12px; padding: 11px 13px; font-size: 14.5px; line-height: 1.45; }
+  .why b { display: block; font-size: 13px; margin-bottom: 2px; }
+  .synced { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--muted); }
+  .synced span { display: inline-flex; align-items: center; gap: 6px; }
+  .synced svg { width: 18px; height: 18px; }
+  .next { margin-top: 12px; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+  .next svg { width: 20px; height: 20px; }
+  .next b { color: var(--fg); font-weight: 600; }
+  .ask { margin-top: 12px; width: 100%; height: 54px; border-radius: var(--r-btn); border: 0; background: var(--fg); color: var(--bg); font: 600 17px var(--font); display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .ask svg { width: 20px; height: 20px; }
+  .ptabs { height: 84px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 6px 0; }
+  .ptabs div { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 500; color: var(--muted); }
+  .ptabs div.on { color: var(--fg); }
+  .ptabs svg { width: 24px; height: 24px; }
+  .caption { text-align: center; margin-top: 12px; font-size: 14px; color: var(--ink-soft); }
+  .note { margin-top: 28px; font-size: 14px; color: var(--ink-soft); }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .draw { stroke-dashoffset: 0; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Logo 1: Zancada, a forward-leaning A with a speed crossbar -->
+    <symbol id="lg-zancada" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="currentColor"/><path d="M16 50L31 14h8L30 50z" fill="var(--li,#fff)"/><path d="M34 14h8l7 36h-8z" fill="var(--li,#fff)"/><path d="M22 37h30l-2 6H20z" fill="var(--la,#f2c230)"/></symbol>
+    <!-- Logo 2: Cima, a peak whose descent is the taper, the sun is the race -->
+    <symbol id="lg-cima" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="currentColor"/><path d="M9 50l17-26 6 8 9-18 14 36z" fill="var(--li,#fff)"/><circle cx="41" cy="10" r="4" fill="var(--la,#f2c230)"/></symbol>
+    <!-- Logo 3: Ritmo, three forward strides that grow -->
+    <symbol id="lg-ritmo" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="currentColor"/><g fill="var(--li,#fff)"><path d="M10 22h7l9 10-9 10h-7l9-10z" opacity=".55"/><path d="M24 18h8l12 14-12 14h-8l12-14z" opacity=".8"/></g><path d="M40 14h9l13 18-13 18h-9l13-18z" fill="var(--la,#f2c230)"/></symbol>
+    <!-- Logo 4: Meta, the T lane marker becomes a finish post with motion -->
+    <symbol id="lg-meta" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="currentColor"/><path d="M12 46h22" stroke="var(--li,#fff)" stroke-width="5" stroke-linecap="round" opacity=".45"/><path d="M8 38h28" stroke="var(--li,#fff)" stroke-width="5" stroke-linecap="round" opacity=".7"/><path d="M14 30h24" stroke="var(--li,#fff)" stroke-width="5" stroke-linecap="round"/><rect x="42" y="14" width="7" height="38" rx="3" fill="var(--li,#fff)"/><path d="M49 14h7l-3 6 3 6h-7z" fill="var(--la,#f2c230)"/></symbol>
+
+    <symbol id="i-run" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="14.5" cy="4.5" r="2"/><path d="M8 21l3-6 3 2.5V22"/><path d="M6 12.5l3-3.5 4 1.5 2.5 3.5 3 .5"/><path d="M11 15l2-5"/></g></symbol>
+    <symbol id="i-trail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20l6-10 4 6 3-4 7 8z"/><path d="M8 10l1.5-2.5L11 10"/></g></symbol>
+    <symbol id="i-swim" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="7" r="2"/><path d="M3 18c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 4.5 0 3-1.2 4.5 0"/><path d="M6 14l5-4 3 2.5"/></g></symbol>
+    <symbol id="i-bike" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-7h5l3 7M10 9l3 7h-7"/><path d="M14 6h2.5"/></g></symbol>
+    <symbol id="i-str" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></g></symbol>
+    <symbol id="i-mob" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M4 10l8-2 8 2M12 8v6l-4 7M12 14l4 7"/></g></symbol>
+    <symbol id="i-tri" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0"/><circle cx="7" cy="17" r="3"/><circle cx="15" cy="17" r="3"/><path d="M7 17l3-4h3l2 4"/><circle cx="19.5" cy="6" r="1.6"/><path d="M17 13l2-4.5"/></g></symbol>
+    <symbol id="i-watch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 6l.6-3h4.8l.6 3M9 18l.6 3h4.8l.6-3"/><path d="M10 12.2l1.4 1.4 2.8-2.8"/></g></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-half" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 010 15z" fill="currentColor"/></g></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 019.5 5a7.5 7.5 0 109.5 9.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/></symbol>
+    <symbol id="i-coach" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 5h14a1 1 0 011 1v9a1 1 0 01-1 1h-8l-4 3.5V16H5a1 1 0 01-1-1V6a1 1 0 011-1z"/></g></symbol>
+    <symbol id="i-today" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></g></symbol>
+    <symbol id="i-plan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4M14 10v4M18 16v4"/></g></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/></g></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="intro">
+    <h1>AthletIQ · sistema de diseño, segunda ronda</h1>
+    <p class="sub">Base acordada: la paleta y la tipografía de Carril, botones redondeados, la gráfica de sesión por bloques y campos sencillos. Aquí: cuatro logotipos con energía deportiva, los componentes base, la temporada según el deporte de cada atleta, la vista semanal y la pantalla “Hoy”. Todos los datos son de ejemplo.</p>
+  </header>
+
+  <!-- ===== Logos ===== -->
+  <section aria-labelledby="t-logos">
+    <h2 id="t-logos">Logotipo: cuatro opciones</h2>
+    <p class="sub">Todas usan la misma letra en cursiva condensada, que da sensación de velocidad, y el amarillo de boya como chispa. Cambia el símbolo.</p>
+    <div class="logos">
+      <div class="logo-card">
+        <div class="logo-stage light"><svg width="54" height="54" style="color:var(--navy)"><use href="#lg-zancada"/></svg><span class="wm">AthletIQ</span></div>
+        <div class="logo-stage dark"><svg width="54" height="54" style="color:#e8f1f2;--li:#06182a"><use href="#lg-zancada"/></svg><span class="wm">AthletIQ</span></div>
+        <div class="logo-info"><b>1 · Zancada</b><p>Una A inclinada hacia adelante, como un atleta en plena zancada. El trazo amarillo es la línea de velocidad.</p>
+          <div class="appicons"><svg width="48" height="48" style="color:var(--navy)"><use href="#lg-zancada"/></svg><svg width="32" height="32" style="color:var(--navy)"><use href="#lg-zancada"/></svg><svg width="20" height="20" style="color:var(--navy)"><use href="#lg-zancada"/></svg></div></div>
+      </div>
+      <div class="logo-card">
+        <div class="logo-stage light"><svg width="54" height="54" style="color:var(--navy)"><use href="#lg-cima"/></svg><span class="wm">AthletIQ</span></div>
+        <div class="logo-stage dark"><svg width="54" height="54" style="color:#e8f1f2;--li:#06182a"><use href="#lg-cima"/></svg><span class="wm">AthletIQ</span></div>
+        <div class="logo-info"><b>2 · Cima</b><p>Una montaña que sube por etapas y luego baja: tu temporada, con el pico y la descarga. El sol es el día de la carrera.</p>
+          <div class="appicons"><svg width="48" height="48" style="color:var(--navy)"><use href="#lg-cima"/></svg><svg width="32" height="32" style="color:var(--navy)"><use href="#lg-cima"/></svg><svg width="20" height="20" style="color:var(--navy)"><use href="#lg-cima"/></svg></div></div>
+      </div>
+      <div class="logo-card">
+        <div class="logo-stage light"><svg width="54" height="54" style="color:var(--navy)"><use href="#lg-ritmo"/></svg><span class="wm">AthletIQ</span></div>
+        <div class="logo-stage dark"><svg width="54" height="54" style="color:#e8f1f2;--li:#06182a"><use href="#lg-ritmo"/></svg><span class="wm">AthletIQ</span></div>
+        <div class="logo-info"><b>3 · Ritmo</b><p>Tres pasos hacia adelante que crecen: progresión semana a semana. El último, en amarillo, es el que te toca hoy.</p>
+          <div class="appicons"><svg width="48" height="48" style="color:var(--navy)"><use href="#lg-ritmo"/></svg><svg width="32" height="32" style="color:var(--navy)"><use href="#lg-ritmo"/></svg><svg width="20" height="20" style="color:var(--navy)"><use href="#lg-ritmo"/></svg></div></div>
+      </div>
+      <div class="logo-card">
+        <div class="logo-stage light"><svg width="54" height="54" style="color:var(--navy)"><use href="#lg-meta"/></svg><span class="wm">AthletIQ</span></div>
+        <div class="logo-stage dark"><svg width="54" height="54" style="color:#e8f1f2;--li:#06182a"><use href="#lg-meta"/></svg><span class="wm">AthletIQ</span></div>
+        <div class="logo-info"><b>4 · Meta</b><p>Líneas de movimiento que llegan a un poste con banderín: la meta. Guarda la idea de “la pared es tu carrera” de Carril, ahora con velocidad.</p>
+          <div class="appicons"><svg width="48" height="48" style="color:var(--navy)"><use href="#lg-meta"/></svg><svg width="32" height="32" style="color:var(--navy)"><use href="#lg-meta"/></svg><svg width="20" height="20" style="color:var(--navy)"><use href="#lg-meta"/></svg></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Atoms ===== -->
+  <section aria-labelledby="t-atoms">
+    <h2 id="t-atoms">Componentes base</h2>
+    <p class="sub">Esquinas redondeadas, contraste alto para leer a pleno sol y objetivos táctiles de al menos 48 px. Pasa el cursor por los botones.</p>
+    <div class="atoms">
+      <div class="panel">
+        <h3>Botones</h3>
+        <div class="row"><button class="btn pri" type="button"><svg><use href="#i-mic"/></svg>Hablar con el coach</button><button class="btn sec" type="button">Ver semana</button></div>
+        <div class="row"><button class="btn ghost" type="button">Mover a mañana</button><button class="btn pri sm" type="button">Aprobar cambio<svg><use href="#i-arrow"/></svg></button><button class="btn sm" type="button" disabled>Sincronizando…</button></div>
+        <h3 style="margin-top:22px">Campos</h3>
+        <div class="row"><div class="field"><label for="f1">Correo</label><input id="f1" type="email" placeholder="tu@correo.com"></div></div>
+        <div class="row"><div class="field err"><label for="f2">Tiempo objetivo</label><input id="f2" value="1:6:00" aria-invalid="true" aria-describedby="m2"><span class="msg" id="m2">Escribe el tiempo como h:mm:ss, por ejemplo 1:55:00.</span></div></div>
+      </div>
+      <div class="panel">
+        <h3>Disciplinas</h3>
+        <div class="row"><span class="chip on"><svg><use href="#i-run"/></svg>Carrera</span><span class="chip"><svg><use href="#i-trail"/></svg>Trail</span><span class="chip"><svg><use href="#i-bike"/></svg>Bici</span><span class="chip"><svg><use href="#i-swim"/></svg>Natación</span><span class="chip"><svg><use href="#i-str"/></svg>Fuerza</span><span class="chip"><svg><use href="#i-mob"/></svg>Movilidad</span></div>
+        <h3 style="margin-top:22px">Zonas de intensidad</h3>
+        <div class="row"><span class="zchip" style="background:var(--z1)">Z1 Recuperación</span><span class="zchip" style="background:var(--z2)">Z2 Aeróbico</span><span class="zchip" style="background:var(--z3);color:#fff">Z3 Tempo</span><span class="zchip" style="background:var(--z4);color:#fff">Z4 Umbral</span><span class="zchip" style="background:var(--z5)">Z5 VO2máx</span></div>
+        <h3 style="margin-top:22px">Estado de una sesión</h3>
+        <div class="row"><span class="st ok"><svg><use href="#i-check"/></svg>Cumplida</span><span class="st part"><svg><use href="#i-half"/></svg>Parcial</span><span class="st miss"><svg><use href="#i-x"/></svg>No hecha</span><span class="st rest"><svg><use href="#i-moon"/></svg>Descanso</span><span class="st today"><svg><use href="#i-dot"/></svg>Hoy</span></div>
+      </div>
+      <div class="panel">
+        <h3>Color</h3>
+        <div class="row" style="gap:8px">
+          <span class="zchip" style="background:var(--tile);border:1px solid var(--tile-line)">Azulejo #F3F7F7</span>
+          <span class="zchip" style="background:var(--navy);color:#fff">Carril #0D2B45</span>
+          <span class="zchip" style="background:var(--water)">Agua #CFE7EA</span>
+          <span class="zchip" style="background:var(--water-deep);color:#fff">Fondo #1C6E7D</span>
+          <span class="zchip" style="background:var(--float)">Boya #F2C230</span>
+          <span class="zchip" style="background:#06182a;color:#e8f1f2">Noche #06182A</span>
+        </div>
+        <h3 style="margin-top:22px">Tipografía</h3>
+        <p style="font-size:34px;font-weight:600;letter-spacing:-0.02em;line-height:1.05">Umbral 3 × 10 min</p>
+        <p style="font-family:var(--num);font-weight:600;font-size:30px;margin-top:6px">4:05 /km · 61 min</p>
+        <p style="font-size:16px;color:var(--ink-soft);margin-top:8px;line-height:1.5">Barlow para títulos y texto; Barlow Semi Condensed para cifras; cursiva condensada solo en el logotipo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Season ===== -->
+  <section aria-labelledby="t-season">
+    <h2 id="t-season">La temporada, en el terreno de cada deporte</h2>
+    <p class="sub">La misma información (semanas, fases, carga y dónde estás hoy) se dibuja sobre el terreno del deporte del atleta. Cambia de perfil para verla.</p>
+    <div class="tabs" role="tablist" aria-label="Perfil del atleta" id="tabs"></div>
+    <div class="season">
+      <div class="season-main"><div id="view" class="view"></div></div>
+      <aside class="season-race" id="race"></aside>
+    </div>
+  </section>
+
+  <!-- ===== Week ===== -->
+  <section aria-labelledby="t-week">
+    <h2 id="t-week">La semana</h2>
+    <p class="sub">Qué se trabajó, cuántos días entrenaste, qué cumpliste y qué no, comparado con lo planeado. La forma de cada día es la estructura de su sesión.</p>
+    <div class="week">
+      <div class="week-head">
+        <div><h3>Semana 9 de 16 · Construcción</h3><p>8 al 14 de marzo · Triatlón, medio Ironman</p></div>
+        <div class="kpi"><b>2 de 3</b><span>sesiones hechas antes de hoy</span><div class="meter"><i style="width:67%"></i></div></div>
+        <div class="kpi"><b>1 h 50 / 8 h 40</b><span>tiempo hecho de lo planeado</span><div class="meter"><i style="width:21%"></i></div></div>
+        <div class="kpi"><b>105 / 520</b><span>carga (TSS) de la semana</span><div class="meter"><i style="width:20%"></i></div></div>
+      </div>
+      <div class="days" id="days"></div>
+      <div class="coachnote"><svg><use href="#i-coach"/></svg><p>Vas bien. El miércoles recortaste la bici 20 min y lo compensé el sábado. Te faltó la natación del lunes: no la recuperes, el volumen de la semana sigue en rango.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== Phones ===== -->
+  <section aria-labelledby="t-hoy">
+    <h2 id="t-hoy">Pantalla “Hoy”</h2>
+    <p class="sub">La sesión en bloques, como en TrainingPeaks: entre más alto el bloque, más intensa la parte. Lo demás, igual que en Carril.</p>
+    <div class="phones" id="phones"></div>
+    <p class="note">Todos los datos de atleta, carrera y sesión son de ejemplo.</p>
+  </section>
+</div>
+
+<script>
+const W = 16, TODAY = 9;
+const PHASES = [['Base', 1, 5], ['Construcción', 6, 10], ['Pico', 11, 13], ['Taper', 14, 16]];
+const CW = 1000, LX = 120, PW = CW - LX - 10; // chart width, label column, plot width
+const xw = (w) => LX + (w - 0.5) * (PW / W); // center x of week
+const colW = PW / W;
+
+function header(y = 0) {
+  let s = '';
+  PHASES.forEach(([n, a]) => { const x = LX + (a - 1) * colW + 2; s += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 16}" stroke="var(--navy)" stroke-width="2"/><text x="${x + 6}" y="${y + 13}" font-size="14" font-weight="600" fill="var(--navy)">${n}</text>`; });
+  for (let w = 1; w <= W; w++) s += `<text x="${xw(w)}" y="${y + 36}" text-anchor="middle" font-size="13" font-weight="${w === TODAY ? 700 : 500}" fill="${w === TODAY ? 'var(--navy)' : 'var(--ink-soft)'}">${w === 1 ? 'S1' : w}</text>`;
+  return s;
+}
+function todayBand(y0, y1) { const x = LX + (TODAY - 1) * colW; return `<rect x="${x}" y="${y0}" width="${colW}" height="${y1 - y0}" fill="var(--float)" opacity=".16" rx="6"/>`; }
+function laneLabel(y, icon, txt, sub) { return `<use href="#${icon}" x="0" y="${y - 12}" width="22" height="22" color="var(--navy)"/><text x="30" y="${y + 4}" font-family="Barlow" font-size="16" font-weight="600" fill="var(--navy)">${txt}</text>${sub ? `<text x="30" y="${y + 21}" font-size="12" fill="var(--ink-soft)">${sub}</text>` : ''}`; }
+const fade = (w) => (w > TODAY ? 0.38 : 1);
+const delay = (w) => `style="animation-delay:${(w * 40)}ms"`;
+function todayDot(x, y) { return `<circle cx="${x}" cy="${y}" r="7" fill="var(--float)" class="pulse"/><circle cx="${x}" cy="${y}" r="7" fill="var(--float)" stroke="var(--navy)" stroke-width="2"/>`; }
+
+/* Road run: km-marker posts along a road; post height = weekly km */
+function viewRoad(data, unit, y0 = 52, h = 230, label = ['i-run', 'Carrera', 'km por semana']) {
+  const max = Math.max(...data), base = y0 + h;
+  let s = todayBand(y0, base + 26);
+  // road ribbon
+  s += `<rect x="${LX}" y="${base}" width="${PW}" height="18" rx="9" fill="var(--navy)"/><line x1="${LX + 8}" y1="${base + 9}" x2="${LX + PW - 8}" y2="${base + 9}" stroke="#fff" stroke-width="2" stroke-dasharray="10 10" class="draw"/>`;
+  data.forEach((v, i) => {
+    const w = i + 1, x = xw(w), ph = (v / max) * (h - 40);
+    s += `<g opacity="${fade(w)}"><rect x="${x - 2}" y="${base - ph}" width="4" height="${ph}" fill="var(--navy-2)" class="grow" ${delay(w)}/><rect x="${x - 17}" y="${base - ph - 22}" width="34" height="22" rx="5" fill="${w === TODAY ? 'var(--float)' : '#fff'}" stroke="var(--navy)" stroke-width="1.5" class="grow" ${delay(w)}/><text x="${x}" y="${base - ph - 6}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--navy)" class="fadein">${v}</text></g>`;
+  });
+  s += laneLabel(base - 60, ...label);
+  s += todayDot(xw(TODAY), base + 9);
+  return s;
+}
+/* Trail: elevation profile where altitude = weekly hours */
+function viewTrail(data, y0 = 52, h = 240) {
+  const max = Math.max(...data), base = y0 + h;
+  const pts = data.map((v, i) => [xw(i + 1), base - (v / max) * (h - 30)]);
+  const path = (p) => p.reduce((acc, [x, y], i) => { if (!i) return `M${x} ${y}`; const [px, py] = p[i - 1]; const cx = (px + x) / 2; return acc + ` C${cx} ${py} ${cx} ${y} ${x} ${y}`; }, '');
+  const done = pts.slice(0, TODAY), all = path(pts);
+  let s = todayBand(y0, base);
+  s += `<path d="${all} L${pts[pts.length - 1][0]} ${base} L${pts[0][0]} ${base} Z" fill="var(--water)" opacity=".7" class="fadein"/>`;
+  s += `<path d="${path(done)} L${done[done.length - 1][0]} ${base} L${done[0][0]} ${base} Z" fill="var(--water-2)" class="fadein"/>`;
+  for (let k = 1; k <= 3; k++) s += `<path d="${path(pts.map(([x, y]) => [x, y + k * 22]))}" fill="none" stroke="#fff" stroke-width="1.2" opacity=".7" class="fadein"/>`;
+  s += `<path d="${all}" fill="none" stroke="var(--navy)" stroke-width="3" class="draw"/>`;
+  pts.forEach(([x, y], i) => { const w = i + 1; s += `<text x="${x}" y="${y - 12}" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--navy)" opacity="${fade(w)}" class="fadein">${data[i]} h</text>`; });
+  s += `<line x1="${LX}" y1="${base}" x2="${LX + PW}" y2="${base}" stroke="var(--navy)" stroke-width="1.5"/>`;
+  s += laneLabel(base - 60, 'i-trail', 'Trail', 'horas por semana');
+  s += todayDot(pts[TODAY - 1][0], pts[TODAY - 1][1]);
+  return s;
+}
+/* Bike: mountain-pass profile, one block per week, colour = load ramp */
+function viewBike(data, y0 = 52, h = 240) {
+  const max = Math.max(...data), base = y0 + h;
+  const col = (v) => v / max > .85 ? 'var(--navy)' : v / max > .7 ? 'var(--water-deep)' : v / max > .55 ? 'var(--z2)' : 'var(--z1)';
+  let s = todayBand(y0, base), alt = 0;
+  data.forEach((v, i) => {
+    const w = i + 1, x = LX + i * colW, ph = 30 + (v / max) * (h - 70);
+    s += `<g opacity="${fade(w)}"><rect x="${x + 1}" y="${base - ph}" width="${colW - 2}" height="${ph}" rx="4" fill="${w === TODAY ? 'var(--float)' : col(v)}" class="grow" ${delay(w)}/><text x="${x + colW / 2}" y="${base - ph - 8}" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--navy)" class="fadein">${v}</text></g>`;
+  });
+  s += `<line x1="${LX}" y1="${base}" x2="${LX + PW}" y2="${base}" stroke="var(--navy)" stroke-width="1.5"/>`;
+  s += laneLabel(base - 60, 'i-bike', 'Bici', 'TSS por semana');
+  return s;
+}
+/* Swim: pool lanes by session type, tiles = sessions/volume */
+function viewLanes(lanes, y0 = 52, laneH = 58) {
+  let s = todayBand(y0, y0 + lanes.length * laneH);
+  lanes.forEach((l, li) => {
+    const top = y0 + li * laneH, bot = top + laneH;
+    s += `<rect x="${LX}" y="${top}" width="${PW}" height="${laneH}" fill="var(--water)" opacity="${li % 2 ? .45 : .7}"/>`;
+    if (li) s += `<g class="fadein">${Array.from({ length: Math.floor(PW / 18) }, (_, k) => `<rect x="${LX + k * 18}" y="${top - 3}" width="14" height="6" rx="3" fill="${k % 2 ? 'var(--water-deep)' : 'var(--float)'}"/>`).join('')}</g>`;
+    l.v.forEach((n, i) => {
+      const w = i + 1, x = xw(w);
+      for (let t = 0; t < n; t++) s += `<rect x="${x - 8}" y="${bot - 10 - (t + 1) * 8}" width="16" height="6" rx="2" fill="${w === TODAY ? 'var(--float)' : w > TODAY ? 'var(--water-deep)' : 'var(--navy)'}" stroke="${w === TODAY ? 'var(--navy)' : 'none'}" opacity="${w > TODAY ? .5 : 1}" class="grow" style="animation-delay:${w * 40 + t * 25}ms"/>`;
+    });
+    s += laneLabel(top + laneH / 2 - 2, l.icon, l.n, l.sub);
+  });
+  return s;
+}
+function svgWrap(inner, h) { return `<svg class="chart" viewBox="0 0 ${CW} ${h}" role="img" aria-label="Temporada de ejemplo">${header(0)}${inner}</svg>`; }
+
+const PROFILES = [
+  { id: 'ruta', icon: 'i-run', tab: 'Carrera de ruta', title: 'Tu camino al maratón', meta: '54 días · fase Construcción', race: ['Carrera A', 'Maratón', '2 may 2027', 'Objetivo 3:15:00'],
+    render: () => svgWrap(viewRoad([32, 36, 40, 44, 34, 46, 50, 54, 58, 46, 60, 64, 66, 44, 32, 20]), 330), legend: [['var(--navy)', 'Hecho'], ['var(--float)', 'Hoy'], ['#c6d4dc', 'Planeado']] },
+  { id: 'trail', icon: 'i-trail', tab: 'Trail / ultra', title: 'Tu ascenso al ultra de 100 km', meta: 'El pico de la montaña es tu semana más dura', race: ['Carrera A', 'Ultra 100 km', '2 may 2027', '+4,800 m de desnivel'],
+    render: () => svgWrap(viewTrail([5, 5.5, 6, 6.5, 5, 7, 7.5, 8, 8.5, 6.5, 9, 10, 10.5, 7, 5, 3]), 330), legend: [['var(--water-2)', 'Hecho'], ['var(--water)', 'Planeado'], ['var(--float)', 'Hoy']] },
+  { id: 'bici', icon: 'i-bike', tab: 'Ciclismo', title: 'Tu puerto hacia el gran fondo', meta: 'Cada bloque es una semana; entre más oscuro, más carga', race: ['Carrera A', 'Gran fondo 160 km', '2 may 2027', 'Objetivo 5:30:00'],
+    render: () => svgWrap(viewBike([300, 330, 360, 390, 300, 420, 450, 480, 520, 400, 560, 600, 620, 420, 300, 180]), 330), legend: [['var(--z1)', 'Carga baja'], ['var(--water-deep)', 'Media'], ['var(--navy)', 'Alta'], ['var(--float)', 'Hoy']] },
+  { id: 'nado', icon: 'i-swim', tab: 'Natación', title: 'Tu temporada en la alberca', meta: 'Un carril por tipo de sesión', race: ['Carrera A', 'Aguas abiertas 5 km', '2 may 2027', 'Objetivo 1:25:00'],
+    render: () => svgWrap(viewLanes([
+      { n: 'Técnica', icon: 'i-swim', v: [3, 3, 3, 2, 3, 2, 2, 2, 2, 2, 2, 1, 1, 2, 2, 1] },
+      { n: 'Aeróbico', icon: 'i-swim', v: [2, 3, 3, 4, 2, 4, 4, 5, 5, 3, 5, 5, 5, 3, 2, 1] },
+      { n: 'Umbral', icon: 'i-swim', v: [0, 1, 1, 1, 1, 2, 2, 2, 3, 2, 3, 3, 4, 2, 1, 1] },
+      { n: 'Fuerza', icon: 'i-str', v: [2, 2, 2, 2, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 0, 0] },
+    ]), 300), legend: [['var(--navy)', 'Hecho'], ['var(--float)', 'Hoy'], ['var(--water-deep)', 'Planeado']] },
+  { id: 'nadocorre', icon: 'i-run', tab: 'Natación + carrera', title: 'Alberca y ruta, la misma temporada', meta: 'Cada deporte en su terreno, sobre las mismas semanas', race: ['Carrera A', 'Acuatlón', '2 may 2027', '1 km nado · 10 km carrera'],
+    render: () => svgWrap(viewLanes([{ n: 'Natación', icon: 'i-swim', sub: 'sesiones', v: [2, 2, 3, 3, 2, 3, 3, 4, 4, 3, 4, 5, 4, 2, 2, 1] }], 52, 70) + `<g transform="translate(0,90)">${viewRoad([20, 22, 24, 26, 20, 28, 30, 32, 34, 26, 36, 38, 40, 26, 20, 12], 'km', 52, 170, ['i-run', 'Carrera', 'km por semana'])}</g>`, 360), legend: [['var(--navy)', 'Hecho'], ['var(--float)', 'Hoy']] },
+  { id: 'tri', icon: 'i-tri', tab: 'Triatlón', title: 'Los tres tramos, en el orden de la carrera', meta: 'Natación, bici y carrera, cada una en su terreno', race: ['Carrera A', 'Medio Ironman', '2 may 2027', '1.9 · 90 · 21.1 km'],
+    render: () => {
+      const swim = viewLanes([{ n: 'Natación', icon: 'i-swim', sub: 'tramo 1', v: [2, 2, 3, 3, 2, 3, 3, 4, 4, 3, 4, 5, 4, 2, 2, 1] }], 48, 64);
+      const bike = `<g transform="translate(0,${64 + 6})">${viewBike([300, 330, 360, 390, 300, 420, 450, 480, 520, 400, 560, 600, 620, 420, 300, 180], 52, 120).replace(/TSS por semana/, 'tramo 2 · TSS')}</g>`;
+      const run = `<g transform="translate(0,${64 + 136})">${viewRoad([20, 24, 26, 30, 24, 32, 34, 38, 40, 32, 42, 46, 48, 32, 24, 14], 'km', 52, 120, ['i-run', 'Carrera', 'tramo 3 · km'])}</g>`;
+      return svgWrap(swim + bike + run, 400);
+    }, legend: [['var(--navy)', 'Hecho'], ['var(--float)', 'Hoy']] },
+];
+
+const tabsEl = document.getElementById('tabs'), view = document.getElementById('view'), race = document.getElementById('race');
+function show(id) {
+  const p = PROFILES.find((x) => x.id === id);
+  [...tabsEl.children].forEach((b) => b.setAttribute('aria-selected', b.dataset.id === id));
+  view.classList.remove('view'); void view.offsetWidth; view.classList.add('view');
+  view.innerHTML = `<div class="season-top"><h3>${p.title}</h3><span>${p.meta}</span></div>${p.render()}<div class="legend">${p.legend.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('')}<span>Datos de ejemplo</span></div>`;
+  race.innerHTML = `<small>${p.race[0]}</small><strong>${p.race[1]}</strong><small>${p.race[2]}</small><span class="meta">${p.race[3]}</span>`;
+}
+PROFILES.forEach((p) => {
+  const b = document.createElement('button');
+  b.className = 'tab'; b.type = 'button'; b.role = 'tab'; b.dataset.id = p.id;
+  b.innerHTML = `<svg><use href="#${p.icon}"/></svg>${p.tab}`;
+  b.onclick = () => show(p.id);
+  tabsEl.appendChild(b);
+});
+show('tri');
+
+/* Week */
+const Z = { 1: 'var(--z1)', 2: 'var(--z2)', 3: 'var(--z3)', 4: 'var(--z4)', 5: 'var(--z5)' };
+const mini = (bl) => bl.map(([m, z]) => `<i style="flex:${m};height:${[0, 8, 12, 17, 22, 26][z]}px;background:${Z[z]}"></i>`).join('');
+const DAYS = [
+  { d: 'Lun', n: 8, icon: 'i-swim', s: 'Natación aeróbica', pd: '0 / 50 min', st: 'miss', bl: [[10, 2], [30, 2], [10, 1]] },
+  { d: 'Mar', n: 9, icon: 'i-str', s: 'Fuerza + movilidad', pd: '40 / 40 min', st: 'ok', bl: [[10, 1], [25, 2], [5, 1]] },
+  { d: 'Mié', n: 10, icon: 'i-bike', s: 'Bici · Tempo', pd: '70 / 90 min', st: 'part', bl: [[15, 2], [20, 3], [5, 1], [20, 3], [15, 1]] },
+  { d: 'Jue', n: 11, icon: 'i-run', s: 'Carrera · Umbral', pd: '61 min planeados', st: 'today', bl: [[15, 2], [10, 4], [2, 1], [10, 4], [2, 1], [10, 4], [12, 1]] },
+  { d: 'Vie', n: 12, icon: 'i-mob', s: 'Descanso', pd: 'Movilidad 15 min opcional', st: 'rest', bl: [] },
+  { d: 'Sáb', n: 13, icon: 'i-bike', s: 'Bici larga', pd: '3 h', st: 'next', bl: [[20, 1], [120, 2], [30, 3], [10, 1]] },
+  { d: 'Dom', n: 14, icon: 'i-run', s: 'Carrera larga', pd: '1 h 40', st: 'next', bl: [[15, 1], [70, 2], [15, 3]] },
+];
+const ST = { ok: ['ok', 'i-check', 'Cumplida'], part: ['part', 'i-half', 'Parcial'], miss: ['miss', 'i-x', 'No hecha'], rest: ['rest', 'i-moon', 'Descanso'], today: ['today', 'i-dot', 'Hoy'], next: ['rest', 'i-today', 'Próxima'] };
+document.getElementById('days').innerHTML = DAYS.map((x, i) => {
+  const [c, ic, t] = ST[x.st];
+  return `<article class="day ${x.st === 'today' ? 'is-today' : ''}" style="animation:viewIn .5s var(--ease) ${i * 60}ms both"><div class="dn">${x.d}<em>${x.n} mar</em></div><div class="sess"><svg><use href="#${x.icon}"/></svg>${x.s}</div><div class="pd">${x.pd}</div><span class="st ${c}"><svg><use href="#${ic}"/></svg>${t}</span><div class="mini" style="opacity:${x.st === 'next' ? .45 : 1}">${mini(x.bl)}</div></article>`;
+}).join('');
+
+/* Phones */
+const BLOCKS = [[15, 2], [10, 4], [2, 1], [10, 4], [2, 1], [10, 4], [12, 1]];
+function phone(theme, label) {
+  const bars = BLOCKS.map(([m, z], i) => `<i class="grow" style="flex:${m};height:${[0, 16, 26, 40, 62, 70][z]}px;background:${Z[z]};animation-delay:${i * 70}ms"></i>`).join('');
+  return `<div><div class="phone ${theme}"><div class="scr">
+    <div class="status"><span>5:42</span><span class="isl"></span><span>100%</span></div>
+    <div class="ph-body">
+      <p class="ph-date">Jueves 11 de marzo</p>
+      <h1 class="ph-title">Hoy</h1>
+      <span class="ph-pill">Semana 9 de 16 · Construcción</span>
+      <article class="session">
+        <div class="s-head"><svg><use href="#i-run"/></svg><h3>Carrera · Umbral</h3></div>
+        <p class="s-meta">61 min · 11.8 km · TSS 72</p>
+        <div class="blocks" role="img" aria-label="Estructura: calentamiento, tres series de 10 minutos en zona 4, enfriamiento">${bars}</div>
+        <div class="axis"><span>0</span><span>30 min</span><span>61 min</span></div>
+        <ul class="steps">
+          <li><i style="background:var(--z2)"></i><b>Calentamiento</b><em>15 min · Z2</em></li>
+          <li><i style="background:var(--z4)"></i><b>3 × 10 min</b><em>4:05–4:10 /km · Z4</em></li>
+          <li><i style="background:var(--z1)"></i><b>Enfriamiento</b><em>12 min · Z1</em></li>
+        </ul>
+        <div class="why"><b>Por qué hoy</b>Subimos tu ritmo de umbral para el medio maratón. Dormiste 6 h: si pasas de 172 ppm en la serie 1, corta la 3.</div>
+        <div class="synced"><span><svg><use href="#i-watch"/></svg>En tu Garmin</span><span>Actualizado 5:30</span></div>
+      </article>
+      <div class="next"><svg><use href="#i-mob"/></svg><span>Mañana · <b>Descanso</b> · movilidad opcional</span></div>
+      <button class="ask" type="button"><svg><use href="#i-mic"/></svg>Hablar con el coach</button>
+    </div>
+    <nav class="ptabs"><div class="on"><svg><use href="#i-today"/></svg>Hoy</div><div><svg><use href="#i-plan"/></svg>Plan</div><div><svg><use href="#i-coach"/></svg>Coach</div><div><svg><use href="#i-user"/></svg>Perfil</div></nav>
+  </div></div><p class="caption">${label}</p></div>`;
+}
+document.getElementById('phones').innerHTML = phone('p-light', 'Tema claro') + phone('p-dark', 'Tema oscuro');
+</script>
+</body>
+</html>

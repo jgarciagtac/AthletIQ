@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AthletIQ · Identidad visual · Ronda 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow+Condensed:ital,wght@1,800&family=Kanit:ital,wght@1,800&family=Archivo:ital,wght@1,800&family=Sofia+Sans+Extra+Condensed:ital,wght@1,900&family=Teko:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tile: #f3f7f7; --tile-line: #dfe9ea; --white: #fff;
+    --navy: #0d2b45; --ink-soft: #46627a; --night: #06182a;
+    --water: #cfe7ea; --water-2: #9fd0d6; --water-deep: #1c6e7d; --float: #f2c230;
+    --z1: #b9dde1; --z2: #6fbac3; --z3: #2c8a98; --z4: #0d2b45; --z5: #f2c230;
+    --r-card: 16px;
+    --font: 'Barlow', system-ui, sans-serif; --num: 'Barlow Semi Condensed', 'Barlow', sans-serif;
+    --wm-font: 'Barlow Condensed'; --wm-style: italic; --wm-weight: 800; --wm-size: 1; --wm-case: none;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; scrollbar-color: #a9bfcc var(--tile); }
+  body { font-family: var(--font); color: var(--navy); background: var(--tile); font-feature-settings: 'tnum' 1; }
+  ::selection { background: var(--float); color: var(--navy); }
+  :focus-visible { outline: 3px solid var(--float); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1328px; margin: 0 auto; padding: 0 56px; }
+  section { padding: 72px 0; }
+  section + section { border-top: 1px solid var(--tile-line); }
+  h1 { font-size: 46px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.04; text-wrap: balance; }
+  h2 { font-size: 34px; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+  h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .sub { margin-top: 10px; font-size: 18px; line-height: 1.5; color: var(--ink-soft); max-width: 70ch; }
+  .intro { padding: 64px 0 8px; }
+
+  /* ---------- Controls ---------- */
+  .ctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .ctl-label { font-size: 15px; font-weight: 600; color: var(--ink-soft); margin-right: 6px; }
+  .pill { height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid var(--tile-line); background: var(--white); color: var(--navy); font: 600 16px var(--font); cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+  .pill:hover { border-color: var(--navy); }
+  .pill[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .pill.font { font-size: 20px; }
+
+  /* ---------- Type board ---------- */
+  .typeboard { margin-top: 28px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .tcard { background: var(--white); border: 1.5px solid var(--tile-line); border-radius: var(--r-card); padding: 26px 18px 16px; text-align: center; cursor: pointer; transition: border-color .2s, transform .25s var(--ease); font: inherit; color: inherit; }
+  .tcard:hover { border-color: var(--navy); transform: translateY(-2px); }
+  .tcard[aria-pressed="true"] { border: 2.5px solid var(--navy); }
+  .tcard .w { display: block; font-size: 44px; line-height: 1; color: var(--navy); white-space: nowrap; text-transform: var(--wm-case); }
+  .tcard .n { display: block; margin-top: 16px; font-size: 14px; color: var(--ink-soft); }
+  .tcard .n b { display: block; color: var(--navy); font-size: 15px; }
+
+  /* ---------- Logos ---------- */
+  .logo-ctl { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 18px 32px; }
+  .logos { margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .logo-card { background: var(--white); border: 1px solid var(--tile-line); border-radius: var(--r-card); overflow: hidden; display: flex; flex-direction: column; }
+  .stage { height: 176px; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 12px; --c0: #fff; --c1: var(--navy); --c2: var(--water-deep); --la: var(--float); }
+  .stage.dark { background: var(--night); --c0: var(--night); --c1: #e8f1f2; --c2: #6fbac3; }
+  .stage.dark .wm { color: #e8f1f2; }
+  .wm { font-family: var(--wm-font), sans-serif; font-style: var(--wm-style); font-weight: var(--wm-weight); font-size: calc(46px * var(--wm-size)); line-height: 1; letter-spacing: -0.005em; color: var(--navy); text-transform: var(--wm-case); white-space: nowrap; }
+  .logo-info { padding: 18px 20px 20px; border-top: 1px solid var(--tile-line); display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .logo-info p { font-size: 16px; line-height: 1.45; color: var(--ink-soft); }
+  .logo-info p strong { color: var(--navy); font-weight: 600; }
+  .icons { display: flex; gap: 14px; align-items: flex-end; margin-top: auto; padding-top: 6px; }
+  .appicon { background: var(--navy); display: grid; place-items: center; --c0: var(--navy); --c1: #fff; --c2: #6fbac3; --la: var(--float); }
+  .appicon.lg { width: 72px; height: 72px; border-radius: 17px; } .appicon.md { width: 48px; height: 48px; border-radius: 11px; } .appicon.sm { width: 28px; height: 28px; border-radius: 7px; }
+  .appicon.lg svg { width: 56px; height: 56px; } .appicon.md svg { width: 38px; height: 38px; } .appicon.sm svg { width: 23px; height: 23px; }
+  .icons small { font-size: 13px; color: var(--ink-soft); margin-left: auto; align-self: center; }
+  .rec { display: inline-flex; vertical-align: 3px; margin-left: 6px; font-size: 13px; font-weight: 600; background: var(--float); color: var(--navy); padding: 3px 10px; border-radius: 999px; letter-spacing: 0; }
+
+  /* ---------- Season ---------- */
+  .panel { margin-top: 24px; background: var(--white); border: 1px solid var(--tile-line); border-radius: 18px; }
+  .hours { display: grid; grid-template-columns: 1fr 300px; overflow: hidden; }
+  .hours-main { padding: 24px 26px 20px; }
+  .race-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .race b { display: block; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+  .race span { font-size: 16px; color: var(--ink-soft); }
+  .count { text-align: right; }
+  .count b { font-family: var(--num); font-weight: 700; font-size: 40px; line-height: 1; }
+  .count span { display: block; font-size: 15px; color: var(--ink-soft); margin-top: 2px; }
+  .chart-ctl { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+  .seg2 { display: inline-flex; background: var(--tile); border: 1px solid var(--tile-line); border-radius: 12px; padding: 3px; }
+  .seg2 button { height: 38px; padding: 0 18px; border: 0; border-radius: 9px; background: none; color: var(--navy); font: 600 16px var(--font); cursor: pointer; transition: background .2s, color .2s; }
+  .seg2 button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+  .sports { display: inline-flex; gap: 6px; }
+  .sports button { height: 38px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--tile-line); background: var(--white); color: var(--navy); font: 600 15px var(--font); display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .sports button svg { width: 18px; height: 18px; }
+  .sports button[aria-pressed="true"] { background: var(--water); border-color: var(--water-2); }
+  .sports[hidden] { display: none; }
+  .chart-title { font-size: 15px; color: var(--ink-soft); }
+  .plot { position: relative; margin-top: 20px; padding-left: 52px; }
+  .ph-labels { display: grid; grid-template-columns: repeat(16, 1fr); gap: 6px; margin-bottom: 8px; }
+  .ph-labels span { font-size: 14px; font-weight: 600; border-left: 2px solid var(--tile-line); padding-left: 8px; color: var(--ink-soft); }
+  .ph-labels span.now { color: var(--navy); border-color: var(--navy); }
+  .bars { position: relative; height: 230px; display: grid; grid-template-columns: repeat(16, 1fr); gap: 6px; align-items: end; border-bottom: 2px solid var(--navy); }
+  .grid { position: absolute; left: 0; right: 0; border-top: 1px dashed #c9d8dc; pointer-events: none; transition: bottom .5s var(--ease); }
+  .grid span { position: absolute; left: -52px; top: -9px; width: 44px; text-align: right; font-family: var(--num); font-size: 14px; color: var(--ink-soft); }
+  .bar { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; background: none; border: 0; cursor: pointer; padding: 0; font: inherit; color: inherit; }
+  .bar i { display: block; width: 100%; border-radius: 6px 6px 0 0; transition: height .5s var(--ease), filter .2s; }
+  .bar.done i { background: var(--navy); } .bar.plan i { background: var(--water-2); } .bar.today i { background: var(--float); }
+  .bar:hover i { filter: brightness(1.12); }
+  .bar .val { position: absolute; font-family: var(--num); font-weight: 700; font-size: 15px; white-space: nowrap; background: var(--navy); color: #fff; padding: 2px 7px; border-radius: 6px; opacity: 0; transform: translateY(4px); transition: opacity .25s var(--ease), transform .25s var(--ease), bottom .5s var(--ease); pointer-events: none; }
+  .bar[aria-pressed="true"] .val { opacity: 1; transform: none; }
+  .bar[aria-pressed="true"] i { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--navy); }
+  .weeks { display: grid; grid-template-columns: repeat(16, 1fr); gap: 6px; margin-top: 6px; }
+  .weeks span { text-align: center; font-family: var(--num); font-size: 14px; color: var(--ink-soft); }
+  .weeks span.now { color: var(--navy); font-weight: 700; }
+  .legend { margin-top: 14px; display: flex; gap: 18px; font-size: 14px; color: var(--ink-soft); }
+  .legend span { display: inline-flex; gap: 6px; align-items: center; }
+  .legend i { width: 14px; height: 10px; border-radius: 3px; display: inline-block; }
+  .detail { background: var(--tile); border-left: 1px solid var(--tile-line); padding: 24px 22px; }
+  .detail .wk { font-size: 18px; font-weight: 600; }
+  .detail .dt { font-size: 15px; color: var(--ink-soft); }
+  .detail .big { margin-top: 14px; font-family: var(--num); font-weight: 700; font-size: 42px; line-height: 1; }
+  .detail .bigl { margin-top: 2px; font-size: 15px; color: var(--ink-soft); }
+  .detail ul { list-style: none; margin-top: 16px; }
+  .detail li { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--tile-line); font-size: 16px; }
+  .detail li svg { width: 20px; height: 20px; }
+  .detail li em { font-style: normal; font-family: var(--num); font-weight: 600; }
+  .detail .note { margin-top: 12px; font-size: 14.5px; line-height: 1.4; color: var(--ink-soft); }
+  .swap { animation: swap .35s var(--ease) both; }
+  @keyframes swap { from { opacity: 0; transform: translateY(4px); } }
+
+  /* ---------- Week (ronda 2, restored) ---------- */
+  .week { margin-top: 28px; background: var(--white); border: 1px solid var(--tile-line); border-radius: 18px; padding: 22px; }
+  .week-head { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 24px; align-items: end; padding-bottom: 18px; border-bottom: 1px solid var(--tile-line); }
+  .week-head h3 { font-size: 22px; font-weight: 600; }
+  .week-head p { font-size: 15px; color: var(--ink-soft); }
+  .kpi b { display: block; font-family: var(--num); font-weight: 700; font-size: 30px; letter-spacing: -0.01em; }
+  .kpi span { font-size: 14px; color: var(--ink-soft); }
+  .meter { margin-top: 8px; height: 8px; border-radius: 4px; background: var(--tile); overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--navy); border-radius: 4px; transform-origin: left; animation: fill 1s var(--ease) .2s both; }
+  @keyframes fill { from { transform: scaleX(0); } }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 18px; }
+  .day { border: 1px solid var(--tile-line); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-height: 190px; background: var(--tile); transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+  .day:hover { transform: translateY(-2px); box-shadow: 0 12px 22px -16px rgba(13,43,69,.5); }
+  .day.is-today { background: #fff; border: 2px solid var(--navy); }
+  .day .dn { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; }
+  .day .dn em { font-style: normal; font-family: var(--num); color: var(--ink-soft); font-weight: 500; }
+  .day .sess { display: flex; gap: 8px; align-items: center; font-size: 15px; font-weight: 600; line-height: 1.2; }
+  .day .sess svg { width: 20px; height: 20px; flex: none; }
+  .day .pd { font-family: var(--num); font-size: 14px; color: var(--ink-soft); }
+  .day .mini { display: flex; align-items: flex-end; gap: 2px; height: 26px; margin-top: auto; }
+  .day .mini i { display: block; border-radius: 2px; }
+  .st { height: 28px; padding: 0 10px; border-radius: 999px; display: inline-flex; align-self: flex-start; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; }
+  .st svg { width: 15px; height: 15px; }
+  .st.ok { background: #dcefe5; color: #145c3c; } .st.part { background: #f8ecd2; color: #7a4d00; } .st.miss { background: #f6dedb; color: #8a2f28; }
+  .st.rest { background: var(--tile); color: var(--ink-soft); border: 1px solid var(--tile-line); } .st.today { background: var(--float); color: var(--navy); }
+  .day .st.rest { background: #fff; }
+  .coachnote { margin-top: 16px; display: flex; gap: 12px; align-items: flex-start; background: var(--water); border-radius: 14px; padding: 14px 16px; font-size: 16px; line-height: 1.45; }
+  .coachnote svg { width: 22px; height: 22px; flex: none; margin-top: 1px; }
+  footer { padding: 8px 0 72px; font-size: 14px; color: var(--ink-soft); }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Mark 1 · Atleta: a runner pictogram whose stride draws the A; the head is the yellow "IQ" -->
+    <symbol id="m-atleta" viewBox="0 0 64 64">
+      <g fill="none" stroke="var(--c1)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M37 20L28 37"/>
+        <path d="M28 37L14 56"/>
+        <path d="M28 37l12 8 6 11"/>
+        <path d="M35 24l-11 5"/>
+        <path d="M35 24l10 4 4-7"/>
+      </g>
+      <circle cx="41" cy="10.5" r="6" fill="var(--la)"/>
+    </symbol>
+    <!-- Mark 2 · Medalla: the finisher medal, gold, with an italic A -->
+    <symbol id="m-medalla" viewBox="0 0 64 64">
+      <path d="M14 3h11l13 25h-11z" fill="var(--c2)"/>
+      <path d="M50 3H39L26 28h11z" fill="var(--c1)"/>
+      <circle cx="32" cy="42" r="18" fill="var(--la)"/>
+      <circle cx="32" cy="42" r="14" fill="none" stroke="var(--navy)" stroke-width="1.6" opacity=".35"/>
+      <path d="M24.5 52L33.5 31.5h5L41 52h-5.4l-.5-4.2h-6.7L26.6 52zM29.9 43.6h4.8l-.9-7.4z" fill="var(--navy)"/>
+    </symbol>
+    <!-- Mark 3 · Escudo: a club crest with an italic A and a yellow sash -->
+    <symbol id="m-escudo" viewBox="0 0 64 64">
+      <defs><clipPath id="shield-clip"><path d="M32 3l25 7.5V30c0 15.5-10.5 25.5-25 31C17.5 55.5 7 45.5 7 30V10.5z"/></clipPath></defs>
+      <path d="M32 3l25 7.5V30c0 15.5-10.5 25.5-25 31C17.5 55.5 7 45.5 7 30V10.5z" fill="var(--c1)"/>
+      <g clip-path="url(#shield-clip)"><path d="M0 50L64 26v8L0 58z" fill="var(--la)"/></g>
+      <path d="M20.5 46L30.5 17h7L43 46h-6.5l-1-5.5h-8.4L25.3 46zM28.6 35.4h6l-1.3-11.2z" fill="var(--c0)"/>
+      <path d="M32 3l25 7.5V30c0 15.5-10.5 25.5-25 31C17.5 55.5 7 45.5 7 30V10.5z" fill="none" stroke="var(--c0)" stroke-width="1.6" opacity=".5" transform="translate(32 32) scale(.86) translate(-32 -32)"/>
+    </symbol>
+
+    <symbol id="i-run" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="14.5" cy="4.5" r="2"/><path d="M8 21l3-6 3 2.5V22"/><path d="M6 12.5l3-3.5 4 1.5 2.5 3.5 3 .5"/><path d="M11 15l2-5"/></g></symbol>
+    <symbol id="i-swim" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="7" r="2"/><path d="M3 18c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 4.5 0 3-1.2 4.5 0"/><path d="M6 14l5-4 3 2.5"/></g></symbol>
+    <symbol id="i-bike" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-7h5l3 7M10 9l3 7h-7"/><path d="M14 6h2.5"/></g></symbol>
+    <symbol id="i-str" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></g></symbol>
+    <symbol id="i-mob" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M4 10l8-2 8 2M12 8v6l-4 7M12 14l4 7"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-half" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 010 15z" fill="currentColor"/></g></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 019.5 5a7.5 7.5 0 109.5 9.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/></symbol>
+    <symbol id="i-coach" viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 011 1v9a1 1 0 01-1 1h-8l-4 3.5V16H5a1 1 0 01-1-1V6a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-today" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></g></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="intro">
+    <h1>AthletIQ · cuarta ronda</h1>
+    <p class="sub">Logotipos con lenguaje de deporte en lugar de tecnología, con el nombre de un solo color y cinco letras deportivas para probar. La temporada queda en la vista de barras, ahora en horas o en km. La semana regresa a como estaba en la ronda 2. Todos los datos son de ejemplo.</p>
+  </header>
+
+  <!-- ===== Type ===== -->
+  <section aria-labelledby="t-type">
+    <h2 id="t-type">Primero, la letra del nombre</h2>
+    <p class="sub">Cinco letras de deporte: inclinadas hacia adelante y gruesas, como en dorsales, camisetas y carteles de carrera. Toca una y los logotipos de abajo cambian a esa letra.</p>
+    <div class="typeboard" id="typeboard">
+      <button class="tcard" type="button" aria-pressed="true" data-font="Barlow Condensed" data-style="italic" data-weight="800" data-size="1"><span class="w" style="font-family:'Barlow Condensed';font-style:italic;font-weight:800">AthletIQ</span><span class="n"><b>1 · Barlow Condensed</b>De la misma familia que la app</span></button>
+      <button class="tcard" type="button" aria-pressed="false" data-font="Kanit" data-style="italic" data-weight="800" data-size=".86"><span class="w" style="font-family:'Kanit';font-style:italic;font-weight:800;font-size:38px">AthletIQ</span><span class="n"><b>2 · Kanit</b>Redonda y con mucha fuerza</span></button>
+      <button class="tcard" type="button" aria-pressed="false" data-font="Archivo" data-style="italic" data-weight="800" data-size=".86"><span class="w" style="font-family:'Archivo';font-style:italic;font-weight:800;font-size:38px">AthletIQ</span><span class="n"><b>3 · Archivo</b>Clásica de carteles deportivos</span></button>
+      <button class="tcard" type="button" aria-pressed="false" data-font="Sofia Sans Extra Condensed" data-style="italic" data-weight="900" data-size="1.12"><span class="w" style="font-family:'Sofia Sans Extra Condensed';font-style:italic;font-weight:900;font-size:50px">AthletIQ</span><span class="n"><b>4 · Sofia Sans</b>Muy angosta, como un marcador</span></button>
+      <button class="tcard" type="button" aria-pressed="false" data-font="Teko" data-style="normal" data-weight="600" data-size="1.2"><span class="w" style="font-family:'Teko';font-weight:600;font-size:54px">AthletIQ</span><span class="n"><b>5 · Teko</b>Recta, de número de camiseta</span></button>
+    </div>
+  </section>
+
+  <!-- ===== Logos ===== -->
+  <section aria-labelledby="t-logos">
+    <h2 id="t-logos">Logotipo: tres símbolos de deporte</h2>
+    <p class="sub">Nada de líneas finas ni formas de circuito: una figura en movimiento, la medalla de finisher y el escudo de un club.</p>
+    <div class="logo-ctl">
+      <div class="ctl" role="group" aria-label="Mayúsculas"><span class="ctl-label">Escritura</span><button class="pill" type="button" data-case="none" aria-pressed="true">AthletIQ</button><button class="pill" type="button" data-case="uppercase" aria-pressed="false">ATHLETIQ</button></div>
+    </div>
+    <div class="logos">
+      <article class="logo-card">
+        <div class="stage"><svg width="64" height="64" aria-hidden="true"><use href="#m-atleta"/></svg><span class="wm">AthletIQ</span></div>
+        <div class="stage dark"><svg width="64" height="64" aria-hidden="true"><use href="#m-atleta"/></svg><span class="wm">AthletIQ</span></div>
+        <div class="logo-info">
+          <h3>Atleta <span class="rec">Mi recomendada</span></h3>
+          <p>Un corredor en plena zancada, dibujado como los pictogramas de los Juegos. Sus piernas abiertas forman la A del nombre y la cabeza amarilla es la <strong>inteligencia</strong> que guía el entrenamiento.</p>
+          <p>Es el más claro de los tres: dice “deporte” de inmediato.</p>
+          <div class="icons"><div class="appicon lg"><svg aria-hidden="true"><use href="#m-atleta"/></svg></div><div class="appicon md"><svg aria-hidden="true"><use href="#m-atleta"/></svg></div><div class="appicon sm"><svg aria-hidden="true"><use href="#m-atleta"/></svg></div><small>Ícono de la app</small></div>
+        </div>
+      </article>
+      <article class="logo-card">
+        <div class="stage"><svg width="64" height="64" aria-hidden="true"><use href="#m-medalla"/></svg><span class="wm">AthletIQ</span></div>
+        <div class="stage dark"><svg width="64" height="64" aria-hidden="true"><use href="#m-medalla"/></svg><span class="wm">AthletIQ</span></div>
+        <div class="logo-info">
+          <h3>Medalla</h3>
+          <p>La medalla de finisher que te cuelgan al cruzar la meta, con la A al centro. Es la recompensa de todo el plan: <strong>llegar y terminar</strong>.</p>
+          <p>La más emotiva; cualquier persona que haya terminado una carrera la reconoce.</p>
+          <div class="icons"><div class="appicon lg"><svg aria-hidden="true"><use href="#m-medalla"/></svg></div><div class="appicon md"><svg aria-hidden="true"><use href="#m-medalla"/></svg></div><div class="appicon sm"><svg aria-hidden="true"><use href="#m-medalla"/></svg></div><small>Ícono de la app</small></div>
+        </div>
+      </article>
+      <article class="logo-card">
+        <div class="stage"><svg width="64" height="64" aria-hidden="true"><use href="#m-escudo"/></svg><span class="wm">AthletIQ</span></div>
+        <div class="stage dark"><svg width="64" height="64" aria-hidden="true"><use href="#m-escudo"/></svg><span class="wm">AthletIQ</span></div>
+        <div class="logo-info">
+          <h3>Escudo</h3>
+          <p>El escudo de un club, con una A inclinada y una banda amarilla en diagonal. Transmite <strong>equipo</strong>: el coach y el atleta entrenan juntos.</p>
+          <p>El más clásico de los tres; encaja con la comunidad de atletas que llegará después.</p>
+          <div class="icons"><div class="appicon lg"><svg aria-hidden="true"><use href="#m-escudo"/></svg></div><div class="appicon md"><svg aria-hidden="true"><use href="#m-escudo"/></svg></div><div class="appicon sm"><svg aria-hidden="true"><use href="#m-escudo"/></svg></div><small>Ícono de la app</small></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Season ===== -->
+  <section aria-labelledby="t-season">
+    <h2 id="t-season">La temporada, en horas o en km</h2>
+    <p class="sub">La vista que elegiste, con un selector. En <strong>horas</strong> se suma todo lo que entrenas. En <strong>km</strong> se ve un deporte a la vez, porque 1 km nadando no equivale a 1 km en bici. Toca cualquier barra para ver su detalle.</p>
+    <div class="panel hours">
+      <div class="hours-main">
+        <div class="race-row">
+          <div class="race"><b>Medio Ironman</b><span>Domingo 2 de mayo de 2027</span></div>
+          <div class="count"><b>52 días</b><span>para tu carrera</span></div>
+        </div>
+        <div class="chart-ctl">
+          <div class="seg2" role="group" aria-label="Unidad"><button type="button" data-unit="h" aria-pressed="true">Horas</button><button type="button" data-unit="km" aria-pressed="false">Km</button></div>
+          <div class="sports" id="sports" role="group" aria-label="Deporte" hidden>
+            <button type="button" data-sport="0" aria-pressed="false"><svg aria-hidden="true"><use href="#i-swim"/></svg>Natación</button>
+            <button type="button" data-sport="1" aria-pressed="false"><svg aria-hidden="true"><use href="#i-bike"/></svg>Bici</button>
+            <button type="button" data-sport="2" aria-pressed="true"><svg aria-hidden="true"><use href="#i-run"/></svg>Carrera</button>
+          </div>
+          <span class="chart-title" id="chart-title"></span>
+        </div>
+        <div class="plot">
+          <div class="ph-labels"><span style="grid-column:span 4">Base</span><span class="now" style="grid-column:span 6">Construcción</span><span style="grid-column:span 3">Pico</span><span style="grid-column:span 3">Taper</span></div>
+          <div class="bars" id="bars" role="group" aria-label="Entrenamiento por semana"></div>
+          <div class="weeks" id="weeks"></div>
+        </div>
+        <div class="legend"><span><i style="background:var(--navy)"></i>Hecho</span><span><i style="background:var(--float)"></i>Esta semana</span><span><i style="background:var(--water-2)"></i>Planeado</span></div>
+      </div>
+      <aside class="detail" id="detail" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <!-- ===== Week (ronda 2) ===== -->
+  <section aria-labelledby="t-week">
+    <h2 id="t-week">La semana, como en la ronda 2</h2>
+    <p class="sub">Regresa tal como te gustó: qué se trabajó, cuántos días entrenaste y qué cumpliste, comparado con lo planeado.</p>
+    <div class="week">
+      <div class="week-head">
+        <div><h3>Semana 9 de 16 · Construcción</h3><p>8 al 14 de marzo · Triatlón, medio Ironman</p></div>
+        <div class="kpi"><b>2 de 3</b><span>sesiones hechas antes de hoy</span><div class="meter"><i style="width:67%"></i></div></div>
+        <div class="kpi"><b>1 h 50 / 8 h 40</b><span>tiempo hecho de lo planeado</span><div class="meter"><i style="width:21%"></i></div></div>
+        <div class="kpi"><b>105 / 520</b><span>carga (TSS) de la semana</span><div class="meter"><i style="width:20%"></i></div></div>
+      </div>
+      <div class="days" id="days"></div>
+      <div class="coachnote"><svg aria-hidden="true"><use href="#i-coach"/></svg><p>Vas bien. El miércoles recortaste la bici 20 min y lo compensé el sábado. Te faltó la natación del lunes: no la recuperes, el volumen de la semana sigue en rango.</p></div>
+    </div>
+  </section>
+
+  <footer>La pantalla “Hoy” no cambia respecto a la ronda 2.</footer>
+</div>
+
+<script>
+/* ---------- Wordmark font and case ---------- */
+const root = document.documentElement.style;
+document.querySelectorAll('#typeboard .tcard').forEach((c) => c.addEventListener('click', () => {
+  document.querySelectorAll('#typeboard .tcard').forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+  root.setProperty('--wm-font', `'${c.dataset.font}'`);
+  root.setProperty('--wm-style', c.dataset.style);
+  root.setProperty('--wm-weight', c.dataset.weight);
+  root.setProperty('--wm-size', c.dataset.size);
+}));
+document.querySelectorAll('[data-case]').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-case]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  root.setProperty('--wm-case', b.dataset.case);
+}));
+
+/* ---------- Season: hours or km ---------- */
+const fmtH = (m) => { m = Math.round(m / 5) * 5; if (m < 60) return `${m} min`; const h = Math.floor(m / 60), r = m % 60; return r ? `${h} h ${String(r).padStart(2, '0')}` : `${h} h`; };
+const fmtKm = (k) => k === 0 ? '0 km' : `${k < 10 ? (Math.round(k * 10) / 10).toFixed(1) : Math.round(k)} km`;
+const PHASE = (w) => w <= 4 ? 'Base' : w <= 10 ? 'Construcción' : w <= 13 ? 'Pico' : 'Taper';
+const PLAN = [360, 390, 420, 300, 420, 450, 480, 330, 520, 540, 570, 390, 600, 420, 300, 180];
+const DONE = [350, 390, 395, 300, 430, 420, 480, 320, 110];
+const DELOAD = [4, 8, 12];
+const TODAY = 9;
+/* Minutes per sport: swim, bike, run, strength */
+const RATIO = [.10, .52, .31, .07];
+const W9PLAN = [50, 270, 160, 40], W9DONE = [0, 70, 0, 40];
+const split = (w, done) => w === TODAY ? (done ? W9DONE : W9PLAN) : RATIO.map((r) => (done ? DONE[w - 1] : PLAN[w - 1]) * r);
+/* Minutes to km: swim 2:30 per 100 m, bike 30 km/h, run 5:45 per km */
+const TOKM = [(m) => m / 25, (m) => m / 2, (m) => m / 5.75];
+const SPORTS = [['i-swim', 'Natación'], ['i-bike', 'Bici'], ['i-run', 'Carrera']];
+const START = new Date(2027, 0, 11), MES = ['ene', 'feb', 'mar', 'abr', 'may'];
+const range = (w) => { const a = new Date(START); a.setDate(a.getDate() + (w - 1) * 7); const b = new Date(a); b.setDate(b.getDate() + 6); return a.getMonth() === b.getMonth() ? `${a.getDate()} al ${b.getDate()} ${MES[b.getMonth()]}` : `${a.getDate()} ${MES[a.getMonth()]} al ${b.getDate()} ${MES[b.getMonth()]}`; };
+let unit = 'h', sport = 2, sel = TODAY;
+
+const value = (w) => {
+  const done = w < TODAY;
+  if (unit === 'h') return done ? DONE[w - 1] : PLAN[w - 1];
+  return TOKM[sport](split(w, done)[sport]);
+};
+const fmtV = (v) => unit === 'h' ? fmtH(v) : fmtKm(v);
+const niceGrid = (max) => {
+  if (unit === 'h') return [[300, '5 h'], [600, '10 h']];
+  const steps = [1, 2, 5, 10, 20, 25, 50, 100];
+  const step = steps.find((s) => max / s <= 4) || 100;
+  const out = []; for (let v = step; v < max; v += step) out.push([v, `${v} km`]); return out;
+};
+const bars = document.getElementById('bars'), weeks = document.getElementById('weeks'), detail = document.getElementById('detail');
+PLAN.forEach((_, i) => {
+  const w = i + 1, kind = w < TODAY ? 'done' : w === TODAY ? 'today' : 'plan';
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = `bar ${kind}`; b.dataset.w = w;
+  b.innerHTML = '<i></i><span class="val"></span>';
+  b.addEventListener('click', () => { sel = w; draw(); });
+  bars.appendChild(b);
+  weeks.insertAdjacentHTML('beforeend', `<span class="${w === TODAY ? 'now' : ''}">${w === 1 ? 'S1' : w}</span>`);
+});
+function draw() {
+  const vals = PLAN.map((_, i) => value(i + 1));
+  const max = unit === 'h' ? 660 : Math.max(...vals) * 1.15;
+  bars.querySelectorAll('.grid').forEach((g) => g.remove());
+  niceGrid(max).forEach(([v, l]) => bars.insertAdjacentHTML('afterbegin', `<div class="grid" style="bottom:${v / max * 100}%"><span>${l}</span></div>`));
+  bars.querySelectorAll('.bar').forEach((b, i) => {
+    const w = i + 1, v = vals[i], pct = v / max * 100;
+    b.querySelector('i').style.height = pct + '%';
+    const val = b.querySelector('.val'); val.textContent = fmtV(v); val.style.bottom = `calc(${pct}% + 8px)`;
+    b.setAttribute('aria-pressed', String(w === sel));
+    b.setAttribute('aria-label', `Semana ${w}: ${fmtV(v)}`);
+  });
+  document.getElementById('chart-title').textContent = unit === 'h' ? 'Horas por semana, todos los deportes' : `Km por semana de ${SPORTS[sport][1].toLowerCase()}`;
+  detailFor(sel);
+}
+function detailFor(w) {
+  const done = w < TODAY, plan = split(w, false), real = split(w, true);
+  let big, bigl, rows, note = '';
+  if (unit === 'h') {
+    big = fmtH(done ? DONE[w - 1] : PLAN[w - 1]);
+    bigl = done ? `hechas de ${fmtH(PLAN[w - 1])} planeadas` : w === TODAY ? `planeadas · llevas ${fmtH(DONE[w - 1])}` : 'planeadas';
+    rows = [...SPORTS, ['i-str', 'Fuerza']].map(([ic, n], k) => [ic, n, fmtH((done ? real : plan)[k])]);
+  } else {
+    const p = TOKM[sport](plan[sport]), r = TOKM[sport](real[sport]);
+    big = fmtKm(done ? r : p);
+    bigl = `de ${SPORTS[sport][1].toLowerCase()} ` + (done ? `hechos de ${fmtKm(p)} planeados` : w === TODAY ? `planeados · llevas ${fmtKm(r)}` : 'planeados');
+    rows = SPORTS.map(([ic, n], k) => [ic, n, fmtKm(TOKM[k]((done ? real : plan)[k]))]);
+    rows.push(['i-today', 'Tiempo total', fmtH(done ? DONE[w - 1] : PLAN[w - 1])]);
+  }
+  if (DELOAD.includes(w)) note = 'Semana de descarga: menos entrenamiento para que el cuerpo asimile el trabajo.';
+  if (w === 13) note = 'La semana más larga de la temporada.';
+  if (w === 16) note = 'Semana de la carrera: entrenamientos cortos y la carrera el domingo.';
+  detail.innerHTML = `<div class="swap"><div class="wk">Semana ${w} · ${PHASE(w)}</div><div class="dt">${range(w)}</div><div class="big">${big}</div><div class="bigl">${bigl}</div><ul>${rows.map(([ic, n, v]) => `<li><svg aria-hidden="true"><use href="#${ic}"/></svg>${n}<em>${v}</em></li>`).join('')}</ul>${note ? `<p class="note">${note}</p>` : ''}</div>`;
+}
+document.querySelectorAll('[data-unit]').forEach((b) => b.addEventListener('click', () => {
+  unit = b.dataset.unit;
+  document.querySelectorAll('[data-unit]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  document.getElementById('sports').hidden = unit !== 'km';
+  draw();
+}));
+document.querySelectorAll('[data-sport]').forEach((b) => b.addEventListener('click', () => {
+  sport = +b.dataset.sport;
+  document.querySelectorAll('[data-sport]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  draw();
+}));
+draw();
+
+/* ---------- Week (ronda 2) ---------- */
+const Z = { 1: 'var(--z1)', 2: 'var(--z2)', 3: 'var(--z3)', 4: 'var(--z4)', 5: 'var(--z5)' };
+const mini = (bl) => bl.map(([m, z]) => `<i style="flex:${m};height:${[0, 8, 12, 17, 22, 26][z]}px;background:${Z[z]}"></i>`).join('');
+const DAYS = [
+  { d: 'Lun', n: 8, icon: 'i-swim', s: 'Natación aeróbica', pd: '0 / 50 min', st: 'miss', bl: [[10, 2], [30, 2], [10, 1]] },
+  { d: 'Mar', n: 9, icon: 'i-str', s: 'Fuerza + movilidad', pd: '40 / 40 min', st: 'ok', bl: [[10, 1], [25, 2], [5, 1]] },
+  { d: 'Mié', n: 10, icon: 'i-bike', s: 'Bici · Tempo', pd: '70 / 90 min', st: 'part', bl: [[15, 2], [20, 3], [5, 1], [20, 3], [15, 1]] },
+  { d: 'Jue', n: 11, icon: 'i-run', s: 'Carrera · Umbral', pd: '60 min planeados', st: 'today', bl: [[15, 2], [10, 4], [2, 1], [10, 4], [2, 1], [10, 4], [11, 1]] },
+  { d: 'Vie', n: 12, icon: 'i-mob', s: 'Descanso', pd: 'Movilidad 15 min opcional', st: 'rest', bl: [] },
+  { d: 'Sáb', n: 13, icon: 'i-bike', s: 'Bici larga', pd: '3 h', st: 'next', bl: [[20, 1], [120, 2], [30, 3], [10, 1]] },
+  { d: 'Dom', n: 14, icon: 'i-run', s: 'Carrera larga', pd: '1 h 40', st: 'next', bl: [[15, 1], [70, 2], [15, 3]] },
+];
+const ST = { ok: ['ok', 'i-check', 'Cumplida'], part: ['part', 'i-half', 'Parcial'], miss: ['miss', 'i-x', 'No hecha'], rest: ['rest', 'i-moon', 'Descanso'], today: ['today', 'i-dot', 'Hoy'], next: ['rest', 'i-today', 'Próxima'] };
+document.getElementById('days').innerHTML = DAYS.map((x, i) => {
+  const [c, ic, t] = ST[x.st];
+  return `<article class="day ${x.st === 'today' ? 'is-today' : ''}"><div class="dn">${x.d}<em>${x.n} mar</em></div><div class="sess"><svg aria-hidden="true"><use href="#${x.icon}"/></svg>${x.s}</div><div class="pd">${x.pd}</div><span class="st ${c}"><svg aria-hidden="true"><use href="#${ic}"/></svg>${t}</span><div class="mini" style="opacity:${x.st === 'next' ? .45 : 1}">${mini(x.bl)}</div></article>`;
+}).join('');
+</script>
+</body>
+</html>
