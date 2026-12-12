@@ -1,43 +1,46 @@
 // Tokens de diseño compartidos entre la web (Tailwind) y la app móvil (NativeWind).
 // Fuente única de verdad: cualquier color, tipografía o radio se define aquí.
-// Paleta provisional; se reemplaza cuando exista la identidad visual de AthletIQ.
+// Identidad aprobada en ADR-0023; el detalle de uso está en DESIGN.md.
 
 /** @type {import('./index').DesignTokens} */
 const tokens = {
   colors: {
-    brand: {
-      50: '#fff4ed',
-      100: '#ffe6d4',
-      200: '#ffc9a8',
-      300: '#ffa270',
-      400: '#ff7037',
-      500: '#fe4a11',
-      600: '#ef3007',
-      700: '#c62108',
-      800: '#9d1c0f',
-      900: '#7e1a10',
+    // Azulejo: fondo de la app en tema claro.
+    canvas: { DEFAULT: '#f3f7f7', line: '#dfe9ea' },
+    // Carril: texto principal y acción principal.
+    ink: { DEFAULT: '#0d2b45', soft: '#46627a', muted: '#7b93a5' },
+    // Agua: superficies suaves (notas del coach, botón secundario).
+    water: { DEFAULT: '#cfe7ea', strong: '#9fd0d6' },
+    // Fondo de alberca: acento frío.
+    pool: '#1c6e7d',
+    // Boya: acento cálido; marca "hoy" y la cabeza del símbolo.
+    buoy: '#f2c230',
+    // Noche: tema oscuro.
+    night: {
+      DEFAULT: '#06182a',
+      surface: '#0c2236',
+      line: '#17324a',
+      ink: '#e8f1f2',
+      soft: '#9fbccb',
     },
-    ink: {
-      50: '#f6f7f9',
-      100: '#eceef2',
-      200: '#d5d9e2',
-      300: '#b0b8c9',
-      400: '#8592ab',
-      500: '#667491',
-      600: '#515d78',
-      700: '#434c62',
-      800: '#3a4253',
-      900: '#13161d',
-    },
-    success: '#16a34a',
-    warning: '#d97706',
-    danger: '#dc2626',
+    // Intensidad de la sesión en bloques (zona 1 a 5).
+    zone: { 1: '#b9dde1', 2: '#6fbac3', 3: '#2c8a98', 4: '#0d2b45', 5: '#f2c230' },
+    // Estados de una sesión: texto (DEFAULT) sobre fondo suave (soft).
+    success: { DEFAULT: '#145c3c', soft: '#dcefe5' },
+    warning: { DEFAULT: '#7a4d00', soft: '#f8ecd2' },
+    danger: { DEFAULT: '#8a2f28', soft: '#f6dedb' },
   },
   fontFamily: {
-    sans: ['Inter', 'system-ui', 'sans-serif'],
+    // Interfaz.
+    sans: ['Barlow', 'system-ui', 'sans-serif'],
+    // Cifras: tiempos, distancias, ritmos.
+    numeric: ['Barlow Semi Condensed', 'Barlow', 'system-ui', 'sans-serif'],
+    // Solo para la marca (logotipo), en ExtraBold Italic.
+    brand: ['Barlow Condensed', 'Barlow', 'system-ui', 'sans-serif'],
     mono: ['ui-monospace', 'monospace'],
   },
   borderRadius: {
+    control: '14px',
     card: '16px',
     pill: '9999px',
   },

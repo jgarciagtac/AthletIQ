@@ -1,9 +1,25 @@
 import { DEFAULT_LOCALE, getMessages } from '@athletiq/i18n';
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Barlow, Barlow_Condensed, Barlow_Semi_Condensed } from 'next/font/google';
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+// Barlow no es variable: hay que declarar cada peso (ADR-0023).
+const barlow = Barlow({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-barlow',
+});
+const barlowNumeric = Barlow_Semi_Condensed({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-barlow-numeric',
+});
+const barlowBrand = Barlow_Condensed({
+  subsets: ['latin'],
+  weight: '800',
+  style: 'italic',
+  variable: '--font-barlow-brand',
+});
 const t = getMessages(DEFAULT_LOCALE);
 
 export const metadata: Metadata = {
@@ -13,7 +29,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang={DEFAULT_LOCALE} className={`${inter.variable} h-full antialiased`}>
+    <html
+      lang={DEFAULT_LOCALE}
+      className={`${barlow.variable} ${barlowNumeric.variable} ${barlowBrand.variable} h-full antialiased`}
+    >
       <body className="flex min-h-full flex-col font-sans">{children}</body>
     </html>
   );

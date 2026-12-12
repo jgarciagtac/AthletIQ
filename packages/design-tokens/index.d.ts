@@ -1,19 +1,27 @@
 declare namespace tokens {
-  type Scale = Record<50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900, string>;
+  type Tone = { DEFAULT: string; soft: string };
 
   interface DesignTokens {
     colors: {
-      brand: Scale;
-      ink: Scale;
-      success: string;
-      warning: string;
-      danger: string;
+      canvas: { DEFAULT: string; line: string };
+      ink: { DEFAULT: string; soft: string; muted: string };
+      water: { DEFAULT: string; strong: string };
+      pool: string;
+      buoy: string;
+      night: { DEFAULT: string; surface: string; line: string; ink: string; soft: string };
+      zone: Record<1 | 2 | 3 | 4 | 5, string>;
+      success: Tone;
+      warning: Tone;
+      danger: Tone;
     };
     fontFamily: {
       sans: string[];
+      numeric: string[];
+      brand: string[];
       mono: string[];
     };
     borderRadius: {
+      control: string;
       card: string;
       pill: string;
     };
