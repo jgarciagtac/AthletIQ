@@ -7,16 +7,17 @@
 
 ## Estado en una frase
 
-El stack, el flujo del MVP, el orden de los hitos y **la identidad visual** están decididos ([ADR-0023](docs/adr/0023-identidad-visual.md)). Los tokens de diseño y `DESIGN.md` están en el PR #3, y el nuevo `AGENTS.md` (mapa de carpetas y dónde va cada cosa) en el #4. Todavía no hay código de producto.
+El stack, el flujo del MVP, el orden de los hitos y **la identidad visual** están decididos ([ADR-0023](docs/adr/0023-identidad-visual.md)). Los tokens de diseño y `DESIGN.md` están en el PR #3, el nuevo `AGENTS.md` (mapa de carpetas y dónde va cada cosa) en el #4, y los **componentes atómicos de la web con shadcn/ui** (ADR-0024) en el #5. Todavía no hay código de producto.
 
 ## ▶ Siguiente paso exacto
 
-1. **El dueño revisa y fusiona los PRs #1, #2, #3 y #4, en ese orden** (están apilados).
-2. Empezar el **Hito 1: Acceso** en una rama `feat/acceso` (desde `master` ya fusionado, o apilada sobre #3): landing + lista de espera + invitaciones + login con Apple, Google y código + administración + eliminar y exportar cuenta.
+1. **El dueño revisa y fusiona los PRs #1, #2, #3, #4 y #5, en ese orden** (están apilados). Puede ver los componentes con `pnpm dev:web` en `/dev/componentes`.
+2. **Decidir el equivalente de shadcn para la app móvil** (pregunta abierta 1).
+3. Empezar el **Hito 1: Acceso** en una rama `feat/acceso` (desde `master` ya fusionado, o apilada sobre #5): landing + lista de espera + invitaciones + login con Apple, Google y código + administración + eliminar y exportar cuenta.
    - **Diseño:** sigue [`DESIGN.md`](DESIGN.md) y la skill Impeccable. La landing es una superficie "Persuade": hay que proponerle al dueño la estructura antes de construirla.
    - Desarrollar con **Supabase local** (`npx supabase start`; Docker y la CLI funcionan en el equipo).
    - Ya decidido: correos con **Resend**, invitaciones con enlace y código de un solo uso, administrador definido por `ADMIN_EMAILS`.
-3. Antes o durante el Hito 1 (pendientes del sistema de diseño):
+4. Antes o durante el Hito 1 (pendientes del sistema de diseño):
    - Cargar Barlow en la app móvil (`pnpm exec expo install expo-font @expo-google-fonts/barlow`, más Semi Condensed y Condensed).
    - Producir los archivos del logotipo: SVG y PNG del símbolo Atleta con el nombre, ícono de la app, favicon y versiones clara y oscura. La referencia es `#m-atleta` en [`ronda-4.html`](docs/diseno/propuestas-identidad/ronda-4.html).
 
@@ -37,12 +38,13 @@ El stack, el flujo del MVP, el orden de los hitos y **la identidad visual** est�
 
 ## Pull Requests abiertos
 
-| PR                                                   | Rama                             | Contenido                                                                                         |
-| ---------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------- |
-| [#1](https://github.com/jgarciagtac/AthletIQ/pull/1) | `feat/base-monorepo`             | Base del monorepo                                                                                 |
-| [#2](https://github.com/jgarciagtac/AthletIQ/pull/2) | `docs/producto-adrs-continuidad` | Producto, ADRs (hasta el 0023), continuidad, PRODUCT.md y propuestas de diseño (apilado sobre #1) |
-| [#3](https://github.com/jgarciagtac/AthletIQ/pull/3) | `feat/sistema-de-diseno`         | Tokens de diseño aprobados, Barlow en la web y DESIGN.md (apilado sobre #2)                       |
-| [#4](https://github.com/jgarciagtac/AthletIQ/pull/4) | `docs/agents-estructura`         | AGENTS.md con el mapa de carpetas, dónde va cada cosa y reglas de importación (apilado sobre #3)  |
+| PR                                                   | Rama                             | Contenido                                                                                                          |
+| ---------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| [#1](https://github.com/jgarciagtac/AthletIQ/pull/1) | `feat/base-monorepo`             | Base del monorepo                                                                                                  |
+| [#2](https://github.com/jgarciagtac/AthletIQ/pull/2) | `docs/producto-adrs-continuidad` | Producto, ADRs (hasta el 0023), continuidad, PRODUCT.md y propuestas de diseño (apilado sobre #1)                  |
+| [#3](https://github.com/jgarciagtac/AthletIQ/pull/3) | `feat/sistema-de-diseno`         | Tokens de diseño aprobados, Barlow en la web y DESIGN.md (apilado sobre #2)                                        |
+| [#4](https://github.com/jgarciagtac/AthletIQ/pull/4) | `docs/agents-estructura`         | AGENTS.md con el mapa de carpetas, dónde va cada cosa y reglas de importación (apilado sobre #3)                   |
+| [#5](https://github.com/jgarciagtac/AthletIQ/pull/5) | `feat/componentes-web`           | shadcn/ui (Radix): 23 componentes atómicos ajustados a DESIGN.md y catálogo en /dev/componentes (apilado sobre #4) |
 
 ## Pendientes del dueño (acciones humanas)
 
@@ -56,7 +58,8 @@ El stack, el flujo del MVP, el orden de los hitos y **la identidad visual** est�
 
 ## Preguntas abiertas (decisiones pendientes del dueño)
 
-1. Modelo concreto de Claude para el coach (decidir al construirlo, con la documentación vigente).
+1. **Componentes de la app móvil:** ¿React Native Reusables (la versión de shadcn para React Native, con NativeWind) u otra opción? La web ya usa shadcn/ui con Radix (ADR-0024).
+2. Modelo concreto de Claude para el coach (decidir al construirlo, con la documentación vigente).
 
 ## Pendientes técnicos
 

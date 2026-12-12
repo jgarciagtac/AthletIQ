@@ -38,8 +38,11 @@ AthletIQ/
 │   │   └── app.json         Configuración de Expo (las carpetas ios/ y android/ se generan; no se editan)
 │   ├── web/             Web de escritorio, landing y administración (Next.js 16.5 + Tailwind 4)
 │   │   ├── src/app/         Rutas del App Router (layout.tsx, page.tsx, globals.css)
-│   │   ├── src/components/  Componentes de la web (planeado)
-│   │   ├── src/lib/         Lógica de la web (planeado)
+│   │   ├── src/components/ui/  Componentes atómicos de shadcn/ui ajustados a DESIGN.md (ADR-0024)
+│   │   ├── src/components/  Componentes compuestos de la web (planeado)
+│   │   ├── src/lib/         Lógica de la web; utils.ts tiene cn() para unir clases
+│   │   ├── src/app/dev/     Catálogo interno de componentes (solo en desarrollo)
+│   │   ├── components.json  Configuración de shadcn/ui
 │   │   └── public/          Archivos estáticos: logotipo, imágenes (planeado)
 │   ├── api/             API con Hono 5 (endpoints de la app, webhooks de Garmin, agente del coach)
 │   │   └── src/             app.ts (rutas), env.ts (variables validadas), index.ts (servidor)
@@ -75,7 +78,8 @@ AthletIQ/
 | ------------------------------------------------- | ------------------------------------------------------------------------------- |
 | Una pantalla del teléfono                         | `apps/mobile/src/app/` (las pestañas, en un grupo `(tabs)/`)                    |
 | Una página web, de la landing o de administración | `apps/web/src/app/` (grupos de rutas `(marketing)`, `(app)`, `admin`)           |
-| Un componente visual                              | `src/components/` de su app (web y móvil no comparten componentes; ADR-0003)    |
+| Un componente atómico de la web                   | `pnpm dlx shadcn@latest add -c apps/web <nombre>` y ajustarlo a `DESIGN.md`     |
+| Un componente visual compuesto                    | `src/components/` de su app (web y móvil no comparten componentes; ADR-0003)    |
 | Un endpoint de la API                             | `apps/api/src/routes/<dominio>.ts`, montado en `app.ts`                         |
 | Una tarea programada o pesada                     | `apps/jobs/src/trigger/<tarea>.ts`                                              |
 | Una regla de entrenamiento o un cálculo de carga  | `packages/engine` (TypeScript puro, con pruebas junto: `*.test.ts`)             |
@@ -114,6 +118,7 @@ AthletIQ/
 | `pnpm db:generate` · `db:migrate` · `db:studio` | Migraciones y explorador de la base de datos    |
 | `npx supabase start`                            | Supabase local (Docker) para desarrollar        |
 
+- **shadcn/ui (web):** el CLI sobrescribe archivos, así que haz commit antes de `add`. Los colores de shadcn (`--primary`…) se cambian en `semantic` de `packages/design-tokens`, nunca en `globals.css`.
 - **Dependencias de la app móvil:** `pnpm exec expo install <paquete>` (no `pnpm add`).
 - **Versiones compartidas** (TypeScript, Zod, `@types/node`): en el `catalog` de `pnpm-workspace.yaml`, y en cada `package.json` con `"catalog:"`.
 - pnpm 12 rechaza paquetes publicados hace menos de un día. Si falla por `minimumReleaseAge`, usa una versión anterior; **no desactives la política**.

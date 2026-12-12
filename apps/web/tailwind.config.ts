@@ -1,5 +1,9 @@
 import tokens from '@athletiq/design-tokens';
 import type { Config } from 'tailwindcss';
+import plugin from 'tailwindcss/plugin';
+
+const toVars = (roles: Record<string, string>) =>
+  Object.fromEntries(Object.entries(roles).map(([role, value]) => [`--${role}`, value]));
 
 // Mismos tokens que usa la app móvil (apps/mobile/tailwind.config.js).
 export default {
@@ -16,4 +20,14 @@ export default {
       borderRadius: tokens.borderRadius,
     },
   },
+  plugins: [
+    // Variables CSS de shadcn/ui (--background, --primary…) generadas desde los tokens.
+    // El tema oscuro sigue la configuración del sistema (PRODUCT.md).
+    plugin(({ addBase }) => {
+      addBase({
+        ':root': { ...toVars(tokens.semantic.light), '--radius': tokens.borderRadius.control },
+        '@media (prefers-color-scheme: dark)': { ':root': toVars(tokens.semantic.dark) },
+      });
+    }),
+  ],
 } satisfies Config;

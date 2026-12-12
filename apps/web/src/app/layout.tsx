@@ -1,6 +1,8 @@
 import { DEFAULT_LOCALE, getMessages } from '@athletiq/i18n';
 import type { Metadata } from 'next';
 import { Barlow, Barlow_Condensed, Barlow_Semi_Condensed } from 'next/font/google';
+import { TooltipProvider } from '@/components/ui/tooltip';
+import { cn } from '@/lib/utils';
 import './globals.css';
 
 // Barlow no es variable: hay que declarar cada peso (ADR-0023).
@@ -31,9 +33,16 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang={DEFAULT_LOCALE}
-      className={`${barlow.variable} ${barlowNumeric.variable} ${barlowBrand.variable} h-full antialiased`}
+      className={cn(
+        barlow.variable,
+        barlowNumeric.variable,
+        barlowBrand.variable,
+        'h-full antialiased',
+      )}
     >
-      <body className="flex min-h-full flex-col font-sans">{children}</body>
+      <body className="flex min-h-full flex-col font-sans">
+        <TooltipProvider>{children}</TooltipProvider>
+      </body>
     </html>
   );
 }
