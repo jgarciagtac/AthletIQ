@@ -8,33 +8,33 @@ import { Platform } from 'react-native';
 
 const toggleVariants = cva(
   cn(
-    'active:bg-muted group flex flex-row items-center justify-center gap-2 rounded-md',
+    'active:bg-muted group flex flex-row items-center justify-center gap-2 rounded-lg',
     Platform.select({
-      web: 'hover:bg-muted hover:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive inline-flex cursor-default whitespace-nowrap outline-none transition-[color,box-shadow] focus-visible:ring-[3px] disabled:pointer-events-none [&_svg]:pointer-events-none',
-    })
+      web: 'hover:bg-muted hover:text-muted-foreground focus-visible:border-primary focus-visible:ring-ring/70 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive inline-flex cursor-default whitespace-nowrap outline-none transition-[color,box-shadow] focus-visible:ring-[3px] disabled:pointer-events-none [&_svg]:pointer-events-none',
+    }),
   ),
   {
     variants: {
       variant: {
         default: 'bg-transparent',
         outline: cn(
-          'border-input active:bg-accent border bg-transparent shadow-sm shadow-black/5',
+          'border-[1.5px] border-input bg-transparent active:bg-muted',
           Platform.select({
             web: 'hover:bg-accent hover:text-accent-foreground',
-          })
+          }),
         ),
       },
       size: {
-        default: 'h-10 min-w-10 px-2.5 sm:h-9 sm:min-w-9 sm:px-2',
-        sm: 'h-9 min-w-9 px-2 sm:h-8 sm:min-w-8 sm:px-1.5',
-        lg: 'h-11 min-w-11 px-3 sm:h-10 sm:min-w-10 sm:px-2.5',
+        default: 'h-11 min-w-11 px-3.5',
+        sm: 'h-9 min-w-9 px-2.5',
+        lg: 'h-[52px] min-w-[52px] px-4',
       },
     },
     defaultVariants: {
       variant: 'default',
       size: 'default',
     },
-  }
+  },
 );
 
 function Toggle({
@@ -46,18 +46,19 @@ function Toggle({
   return (
     <TextClassContext.Provider
       value={cn(
-        'text-sm text-foreground font-medium',
+        'font-semibold text-[15px] text-foreground',
         props.pressed
-          ? 'text-accent-foreground'
+          ? 'text-primary-foreground'
           : Platform.select({ web: 'group-hover:text-muted-foreground' }),
-        className
-      )}>
+        className,
+      )}
+    >
       <TogglePrimitive.Root
         className={cn(
           toggleVariants({ variant, size }),
           props.disabled && 'opacity-50',
-          props.pressed && 'bg-accent',
-          className
+          props.pressed && 'border-primary bg-primary active:bg-primary/90',
+          className,
         )}
         {...props}
       />
@@ -67,7 +68,7 @@ function Toggle({
 
 function ToggleIcon({ className, ...props }: React.ComponentProps<typeof Icon>) {
   const textClass = React.useContext(TextClassContext);
-  return <Icon className={cn('size-4 shrink-0', textClass, className)} {...props} />;
+  return <Icon className={cn('size-5 shrink-0', textClass, className)} {...props} />;
 }
 
 export { Toggle, ToggleIcon, toggleVariants };
